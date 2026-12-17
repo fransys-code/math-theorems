@@ -24,11 +24,17 @@ from rhombus import Lin
 
 
 def poly(coefs, names):
+    """den * (sum of coefs * names) as a Singular string, with integer coefficients."""
+    return poly_den(coefs, names)[0]
+
+
+def poly_den(coefs, names):
+    """(string, den): the string is den * (sum of coefs * names), den = lcm of the denominators."""
     den = 1
     for c in coefs:
         den = lcm(den, Fraction(c).denominator)
     terms = ["(%d)*%s" % (int(c * den), n) for c, n in zip(coefs, names) if c]
-    return "+".join(terms) if terms else "0"
+    return ("+".join(terms) if terms else "0"), den
 
 
 def script(k, T):
@@ -52,12 +58,16 @@ def script(k, T):
         if key in seen:
             continue
         seen.add(key)
+        # poly() returns den * L, so L(z) = 1 reads den*L(z) - den, and L(z)L(w) = 1 reads
+        # (den*L(z))(den*L(w)) - den^2 (erratum 2026-12-17: the earlier version wrote "- 1").
+        pz, den = poly_den(key, zs)
+        pw, _ = poly_den(key, ws)
         if first is None:
             first = key
-            eqs.append("%s-1" % poly(key, zs))
-            eqs.append("%s-1" % poly(key, ws))
+            eqs.append("%s-(%d)" % (pz, den))
+            eqs.append("%s-(%d)" % (pw, den))
         else:
-            eqs.append("(%s)*(%s)-1" % (poly(key, zs), poly(key, ws)))
+            eqs.append("(%s)*(%s)-(%d)" % (pz, pw, den * den))
     sats, seen = [], set()
     for lo, hi in ((0, k), (k, N)):
         for a, b in itertools.combinations(range(lo, hi), 2):

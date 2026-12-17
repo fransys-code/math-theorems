@@ -94,8 +94,22 @@ fix one of them at the origin (translation). The edge vectors of H become linear
 complex unknowns z_i, rotate so that one of them equals 1, and introduce unknowns w_i standing for
 the conjugates. Each unit edge gives the polynomial equation e(z)·e(w) = 1. Each difference L(z)
 of two points or two centres must be non-zero; saturating the ideal by these linear forms one at
-a time (Singular), 1 enters the ideal for all 21 structures. Hence they have no solution, even
-over ℂ with w unrelated to z, with distinct points and distinct centres.
+a time (Singular), 1 enters the ideal for all 21 structures. Hence they have no real solution
+with distinct points and distinct centres. (For real points w is the conjugate of z, so L(z) ≠ 0 is
+exactly "distinct". Over ℂ², with w unrelated to z, two distinct points can have L(z) = 0, and
+the right condition is (L(z), L(w)) ≠ (0, 0): the computation with that saturation also excludes
+all 21, see the erratum below.)
+
+> **Erratum (17 December 2026).** The first published version of `exclude_21.py` had a scaling
+> bug. It clears denominators by writing den·e(z) with integer coefficients, but kept the right-hand
+> side 1, so the equation (den·e(z))(den·e(w)) = 1 imposed e(z)e(w) = 1/den² instead of 1 (and
+> den·e(z) = 1 for the normalised edge). Every structure has edges with den > 1, so for 13 of the
+> 21 structures the published computation solved the wrong system. The script now writes − den²
+> (and − den). With the correction all 21 structures are still excluded (`21 / 21 structures
+> excluded`, Singular 4.4.1), and two independent reformulations (edge basis with the Rabinowitsch
+> trick; saturation by (L(z), L(w))) give the same verdict. The theorem a(9) = 20 is unchanged.
+> The bug was found by an independent review during a study of the complex analogue. A positive
+> control (a realisable structure that must *not* be closed) has not yet been run with this script.
 
 (In the original search these 21 structures were excluded by further exact linear rules — the
 triangle inequality on minimal rational relations between 3 or 4 unit vectors, and the fact that
