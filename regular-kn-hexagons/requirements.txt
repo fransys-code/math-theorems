@@ -1,0 +1,4 @@
+# Only for the supplementary checks in scripts/checks/. The proof scripts in scripts/exact/ and
+# scripts/supplementary/ use the Python standard library only.
+sympy>=1.12
+mpmath>=1.3

@@ -1,0 +1,19 @@
+# Proved theorems in discrete geometry
+
+Results with a written proof, possibly computer-assisted for finitely many cases. Each folder is a
+self-contained project with its own README, proof and verification scripts. Run the commands of a
+project's README from inside its folder.
+
+Results obtained by large computer searches are in [math-computations](https://github.com/fransys-code/math-computations).
+
+| Project | Result |
+|---|---|
+| [cube-tetrahedra-volumes](cube-tetrahedra-volumes) | Cutting a cube into tetrahedra of nearly equal volume: Δ₃(5) = 1/6, Δ₃(7) = 1/18 |
+| [regular-kn-hexagons](regular-kn-hexagons) | The regular drawing of K_n has a hexagonal face iff n ∉ {3,…,8, 10, 12, 14}; n(6) = 15 |
+| [unit-circles-nine-points](unit-circles-nine-points) | Nine points carry at most 20 unit circles: a(9) = 20 (OEIS A003829) |
+
+> **Status.** These proofs were found and written with the help of AI agents (Claude Code). None has
+> yet been reviewed by a human mathematician: see the status note in each project. Corrections and
+> reviews are welcome: please open an issue.
+
+Code: MIT ([LICENSE](LICENSE)). Data and text: see each project.
