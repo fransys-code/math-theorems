@@ -4,7 +4,8 @@ Complete formalisation (no `sorry`, no `native_decide`) of f(N) ≤ (18/5) log�
 h(n, n+i) ≤ (9/5) log₂ n + 1343997/200000 for n ≥ 1, 1 ≤ i ≤ 4. Axioms used: `propext`, `Classical.choice`,
 `Quot.sound`. Lean 4.37.0, Mathlib v4.37.0.
 
-**To judge what is proved, read only `Perkins/Defs.lean` and `Challenge.lean`.**
+**To judge what is proved, read only `Perkins/Defs.lean` and `Challenge.lean`.** Both files were read and validated by the
+repository owner on 18 December 2026; their hashes are in `.certus/frozen-specs`.
 
 | File | Content |
 |---|---|

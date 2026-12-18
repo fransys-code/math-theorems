@@ -1,0 +1,7 @@
+# Certus frozen statements (sha256sum format). Edit/Write on these files is refused by
+# the Certus PreToolUse hook. Only a human unfreezes: remove the line, edit, re-validate,
+# re-freeze with tools/verify/lean_check.py freeze FILE --by NAME.
+# Perkins/Defs.lean frozen 2026-12-18T10:38:07+00:00, validated by fransys-code
+# Challenge.lean frozen 2026-12-18T10:38:07+00:00, validated by fransys-code
+6811397280ac6746b2d81f21c0e6a7760290f6ce80bf3287c7e908ec38fa52ef  Challenge.lean
+eb28b9cb6ef0063e9a38ee68a5a2ba307fc7d30c269330008226fe9f34835b81  Perkins/Defs.lean
