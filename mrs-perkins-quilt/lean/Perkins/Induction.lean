@@ -1,8 +1,12 @@
-import Perkins.Data.All
+module
+
+public import Perkins.Data.All
 
 /-!
 # The strong induction and the reduction from the square
 -/
+
+@[expose] public section
 
 namespace Perkins
 

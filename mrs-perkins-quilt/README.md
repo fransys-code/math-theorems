@@ -28,7 +28,7 @@ steps. Dividing by this factor shrinks the problem at no cost, and an induction 
 
 > **Status.** The tiles, the proofs, the programs and the Lean formalisation were produced with the help of an AI
 > assistant. **No human mathematician has reviewed them.** Theorem 2 is checked by the Lean kernel, so what remains
-> to be read is the statement (`lean/Perkins/Defs.lean` and `lean/Challenge.lean`, about 70 lines). Theorem 1 is not
+> to be read is the statement (`lean/Challenge.lean`, about 80 lines). Theorem 1 is not
 > formalised. A second AI agent reviewed `PROOF.md` and redid its computations with its own programs; it found no
 > mathematical error. To our knowledge these bounds are the first improvement of the constant 6 that is valid for
 > all N (search of 18 December 2026); the method is not new, see above. We could read only the first page of

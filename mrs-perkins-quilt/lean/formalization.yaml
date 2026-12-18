@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An upper bound for Mrs Perkins's quilt: f(N) ≤ 3.6 log₂ N + 11.84"
+  description: |
+    Mrs Perkins's quilt problem asks for f(N), the least number of integer squares, with no common factor, that
+    tile an N×N square (OEIS A005670). Conway proved f(N) ≥ log₂ N (1964), and Trustrum proved
+    f(N) ≤ 6 log₂(3N−1) − 10 for N > 2 (1965). This project proves, for every N ≥ 2,
+
+        f(N) ≤ (18/5) log₂ N + 1183997/100000,
+
+    which is smaller than Trustrum's bound for N ≥ 37. It also proves, for every n ≥ 1 and 1 ≤ i ≤ 4, that an
+    n×(n+i) rectangle can be tiled by at most (9/5) log₂ n + 1343997/200000 integer squares.
+
+    Each result is stated twice: as the existence of a tiling with at most that many squares, and for the minimal
+    number (f for squares, h for rectangles). Tilings are lists of squares with natural number coordinates that
+    cover every unit cell of the rectangle exactly once.
+
+    The proof is a strong induction on the side, driven by a finite certificate: for each gap 1 to 4 and each residue
+    modulo 144, a tiling by a few squares and one smaller near-square rectangle, or a division by a common factor.
+    The certificate and the 1,184 base cases are checked by the Lean kernel (no native_decide).
+  authors: ["François Guerlez"]
+  responsible_maintainers: ["François Guerlez"]
+  license: "MIT"
+
+sources:
+  - title: "Upper bounds f(N) ≤ 3.6 log₂ N + 11.84 for Mrs Perkins's quilt and h(n, n+i) ≤ 1.8 log₂ n + 6.72 for 1 ≤ i ≤ 4"
+    id: "https://github.com/fransys-code/math-theorems/tree/main/mrs-perkins-quilt"
+    type: original-proof
+    location: "PROOF.md, Theorem 2"
+    relationship: other
+    note: >-
+      First presented in this repository, with a paper proof in PROOF.md. To our knowledge it is the first improvement
+      of Trustrum's constant 6 that holds for all N (literature search of 18 December 2026). The recursive method is
+      not new, see Trustrum and Szabados below.
+  - title: "Mrs Perkins's quilt"
+    authors: ["G. B. Trustrum"]
+    id: "doi:10.1017/S0305004100038573"
+    type: paper
+    location: "Proc. Cambridge Philos. Soc. 61 (1965), 7-11"
+    relationship: background
+    note: >-
+      Previous upper bound 6 log₂(3N−1) − 10, and the reduction of the square to two a×(a+i) rectangles with i in
+      {1, 2, 4} (Lemma 1), which the proof uses. Only the first page was read.
+    author_endorsement: not-contacted
+  - title: "Distances of group tables and Latin squares via equilateral triangle dissections"
+    authors: ["M. Szabados"]
+    id: "doi:10.1016/j.jcta.2013.10.005"
+    type: paper
+    location: "J. Combin. Theory Ser. A 123 (2014), 1-7"
+    relationship: background
+    note: >-
+      Recursive dissection of n×(n+3) rectangles into a few squares and one hole that is twice a smaller rectangle of
+      the same kind: an earlier instance of the scheme used here. Not read in the original, only as presented in the
+      next source.
+    author_endorsement: not-contacted
+  - title: "Orthogonal trades in complete sets of MOLS"
+    authors: ["N. J. Cavenagh", "D. M. Donovan", "F. Demirkale"]
+    id: "arXiv:1607.04429"
+    type: paper
+    location: "Lemma 5.5 and Figure 4"
+    relationship: background
+    note: "Presents the construction of Szabados, which gives h(n, n+3) ≤ 3 + 5 log₄(n+1) for n ≥ 3."
+    author_endorsement: not-contacted
+  - title: "Mrs Perkins's quilt"
+    authors: ["J. H. Conway"]
+    id: "doi:10.1017/S0305004100037877"
+    type: paper
+    location: "Proc. Cambridge Philos. Soc. 60 (1964), 363-368"
+    relationship: background
+    note: "Origin of the problem and of the lower bound log₂ N. Not read; cited from later papers."
+    author_endorsement: n/a
+  - title: "Tiling a rectangle with the fewest squares"
+    authors: ["R. Kenyon"]
+    id: "arXiv:math/9411215"
+    type: paper
+    location: "J. Combin. Theory Ser. A 76 (1996), 272-291"
+    relationship: background
+    note: "Logarithmic upper bound for all rectangles with a constant that is not computed; asks for the best constants."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05B45", "52C20"]
+
+status:
+  scope: >-
+    Theorem 2 of PROOF.md is formalized completely. Theorem 1 of the same document (a weaker bound proved by hand) is
+    not formalized and is not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - {declaration: "Perkins.theorem_A", file: "Solution.lean", sorry_count: 0, axioms: ["propext", "Classical.choice", "Quot.sound"], comparator_config: "comparator.json"}
+    - {declaration: "Perkins.perkins_bound", file: "Solution.lean", sorry_count: 0, axioms: ["propext", "Classical.choice", "Quot.sound"], comparator_config: "comparator.json"}
+    - {declaration: "Perkins.h_le", file: "Solution.lean", sorry_count: 0, axioms: ["propext", "Classical.choice", "Quot.sound"], comparator_config: "comparator.json"}
+    - {declaration: "Perkins.f_le", file: "Solution.lean", sorry_count: 0, axioms: ["propext", "Classical.choice", "Quot.sound"], comparator_config: "comparator.json"}
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Agents with separate roles for planning, proof, formalization and review; Python and C programs for the search;
+        Lean 4 with Mathlib.
+  notes: >-
+    The tiles, the certificate, the paper proof, the Lean development and this text were produced by AI agents under
+    the direction of the author. The Lean data files are generated from data/certificate.json by
+    scripts/generate_data.py, which does not have to be trusted.
+
+fidelity:
+  divergences: >-
+    Squares have natural number corners; for tilings of an integer rectangle by squares with integer sides this is no
+    restriction. h and f are infima of sets of natural numbers (sInf of the empty set is 0); the existential
+    statements show that the sets are nonempty in the stated ranges. The excluded values N = 0, N = 1 and n = 0 are
+    outside the paper statement as well.
+
+review:
+  status: agent-reviewed
+  reviewers: ["AI agents (Claude)"]
+  notes: >-
+    An AI agent compared the Lean statements with the paper statement without seeing the proof (FIDELITY.md), and
+    another reviewed PROOF.md and redid its computations with its own programs. No mathematician has reviewed the
+    proof.
+
+alignment:
+  namespace: "Perkins"
+  statements:
+    - {source: "PROOF.md, Theorem 2, bound for f(N)", lean: "Perkins.f_le", module: "Solution", status: proved, note: "Existential form: Perkins.perkins_bound."}
+    - {source: "PROOF.md, Theorem 2, bound for h(n, n+i)", lean: "Perkins.h_le", module: "Solution", status: proved, note: "Existential form: Perkins.theorem_A."}
+
+acknowledgements: "Mathlib and its contributors."

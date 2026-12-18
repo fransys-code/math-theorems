@@ -1,4 +1,6 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
 # Definitions: tilings of an integer rectangle by integer squares
@@ -7,6 +9,8 @@ This file and `Challenge.lean` are all one has to read to judge what is proved.
 The rectangle of width `W` and height `H` is seen as the set of unit cells
 `[a, a+1) × [b, b+1)` with `a < W` and `b < H`.
 -/
+
+@[expose] public section
 
 namespace Perkins
 

@@ -1,5 +1,7 @@
-import Perkins.Tiling
-import Perkins.Data.Phi
+module
+
+public import Perkins.Tiling
+public import Perkins.Data.Phi
 
 /-!
 # Boolean checkers for the certificate, and their correctness
@@ -10,6 +12,8 @@ import Perkins.Data.Phi
 Everything is computed in `ℕ`. The potential is stored multiplied by `D = 10⁶`, and `log₂ f` is bounded
 below by `m / K` where `2 ^ m ≤ f ^ K`. A "gadget" is what `PROOF.md` calls a tile: squares and one hole.
 -/
+
+@[expose] public section
 
 namespace Perkins
 

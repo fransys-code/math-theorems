@@ -1,7 +1,11 @@
-import Perkins.Defs
-import Perkins.Induction
+module
+
+public import Perkins.Defs
+public import Perkins.Induction
 
 /-! Proofs of the statements of `Challenge.lean` (same names, same statements). -/
+
+@[expose] public section
 
 namespace Perkins
 
@@ -73,9 +77,3 @@ theorem f_attained (N : ℕ) (hN : 2 ≤ N) :
   exact Nat.sInf_mem (s := {k | ∃ L, IsTiling N N L ∧ sideGcd L = 1 ∧ L.length = k}) ⟨_, L, hL, hg, rfl⟩
 
 end Perkins
-
-#print axioms Perkins.theorem_A
-#print axioms Perkins.perkins_bound
-#print axioms Perkins.h_le
-#print axioms Perkins.f_le
-#print axioms Perkins.f_attained

@@ -1,4 +1,6 @@
-import Perkins.Defs
-import Perkins.Tiling
-import Perkins.Certificate
-import Perkins.Induction
+module
+
+public import Perkins.Defs
+public import Perkins.Tiling
+public import Perkins.Certificate
+public import Perkins.Induction

@@ -1,8 +1,10 @@
-import Perkins.Defs
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic
+module
+
+public import Perkins.Defs
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic
 
 /-!
 # Geometric lemmas
@@ -10,6 +12,8 @@ import Mathlib.Tactic
 Area criterion (inside + pairwise separated + sum of areas = partition), scaling, transposition,
 translation, filling the hole of a gadget.
 -/
+
+@[expose] public section
 
 namespace Perkins
 
