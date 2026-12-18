@@ -15,7 +15,8 @@ for N ≥ 4; Theorem 1 is not a step of its proof.
 
 **Idea.** The scheme is not new. Following Trustrum, the square is cut into two squares and two copies of a rectangle a×(a+i) with
 i ∈ {1, 2, 4}. Such a rectangle is tiled by a few squares and one *hole*, again a near-square rectangle, and
-we recurse in the hole, as Szabados (2014) does for n×(n+3) rectangles. The hole has a larger gap (difference of its sides) than the rectangle we started
+we recurse in the hole, as Szabados (2014) does for n×(n+3) rectangles; according to him, Trustrum's proof already
+examines dissections of n×(n+d) rectangles with d ∈ {1, 2, 4}. The hole has a larger gap (difference of its sides) than the rectangle we started
 from, but for suitable residues of N its two sides have a common factor. Dividing by it brings the gap back
 and shrinks the problem at no cost.
 
@@ -64,7 +65,7 @@ y′ − (y + height), y − (y′ + height′) has the form un + vj with u, v �
 way every piece lies in the rectangle. The areas add up to W(W + j), so the pieces tile the rectangle. For A1:
 2(n+j)² + n² + n(n+2j) = (2n+j)(2n+2j).
 
-*Attribution.* For j = 3, the tiles A1 and A2 are, up to symmetry, two of the four dissections of Szabados (2014), as
+*Attribution.* For j = 3, the tiles A1 and A2 are, up to symmetry, two of the four dissections of Szabados (2014), Figure 1,
 reproduced in Cavenagh, Donovan and Demirkale, arXiv:1607.04429, Figure 4.
 
 ## 3. The induction

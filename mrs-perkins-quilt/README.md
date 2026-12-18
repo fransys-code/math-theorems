@@ -14,11 +14,11 @@ Theorem 2 also gives h(n, n+i) ≤ 1.8 log₂ n + 6.72 for n ≥ 1 and 1 ≤ i �
 squares that tile a p×q rectangle. Because of the additive constants, these bounds are smaller than
 Trustrum's only for N ≥ 68 (Theorem 1) and N ≥ 37 (Theorem 2). Theorem 1 does not imply Theorem 2. Full proof: [PROOF.md](PROOF.md).
 
-**Earlier work.** The recursive scheme is not new. In work on Latin squares, Szabados (2014) dissects n×(n+3) rectangles
-into a few squares and one hole that is twice a smaller rectangle of the same kind. As presented by Cavenagh, Donovan
-and Demirkale (arXiv:1607.04429, Lemma 5.5), this gives h(n, n+3) ≤ 3 + 5 log₄(n+1) for n ≥ 3. Combined with the cut of
-the square used here, it gives f(N) ≤ 5 log₂(N−1) + 3 for odd N ≥ 9 not divisible by 3, a consequence that we have not
-found stated. Two of our twelve tiles (A1 and A2, for gap 3) are among the dissections of Szabados.
+**Earlier work.** The recursive scheme is not new. According to Szabados (2014), Trustrum's proof examines dissections of
+n×(n+d) rectangles with d = 1, 2, 4. In work on Latin squares, Szabados finds the case d = 3 more efficient: he dissects
+n×(n+3) rectangles into a few squares and one hole that is twice a smaller rectangle of the same kind, and proves
+h(n, n+3) ≤ 5 log₄ n + 3/2 for n ≥ 2 (Lemma 1). Combined with the cut of the square used here, this gives
+f(N) ≤ 5 log₂(N−3) for odd N ≥ 7 not divisible by 3, a consequence that we have not found stated. Two of our twelve tiles (A1 and A2, for gap 3) are among the dissections of Szabados.
 
 The proof in one paragraph: following Trustrum, the square is cut into two squares and two copies of a rectangle
 a×(a+i) with i = 1, 2 or 4. Such a rectangle is tiled by a few squares and one smaller near-square rectangle, the
@@ -32,14 +32,14 @@ steps. Dividing by this factor shrinks the problem at no cost, and an induction 
 > formalised. A second AI agent reviewed `PROOF.md` and redid its computations with its own programs; it found no
 > mathematical error. To our knowledge these bounds are the first improvement of the constant 6 that is valid for
 > all N (search of 18 December 2026); the method is not new, see above. We could read only the first page of
-> Trustrum's paper, and neither Conway's paper, nor the original paper of Szabados, nor the full text of Zeng's note. Corrections and pointers to prior work are welcome: please open an issue.
+> Trustrum's paper, and neither Conway's paper nor the full text of Zeng's note. Corrections and pointers to prior work are welcome: please open an issue.
 
 *Résumé en français : f(N) est le nombre minimal de carrés entiers, sans facteur commun, qui pavent un carré N×N
 (OEIS A005670). Trustrum a démontré en 1965 f(N) < 6 log₂ N pour N > 2. Nous démontrons, pour tout N ≥ 2,
 f(N) ≤ (13/2) log₃ N + 11 (moins de 4,102 log₂ N + 11), à la main avec douze motifs, puis
 f(N) ≤ 3,6 log₂ N + 11,84 avec un certificat fini ; ce second résultat est formalisé en Lean 4. Aucun mathématicien
 humain n'a relu ces preuves. À notre connaissance, c'est la première amélioration de la constante 6 valable pour tout
-N ; le schéma récursif, lui, existe déjà chez Szabados (2014).*
+N ; le schéma récursif, lui, existe déjà chez Trustrum, puis chez Szabados (2014).*
 
 ## Files
 
@@ -102,7 +102,7 @@ numerical evidence for about 1.23 log₂ n for h(n, n+1), against 1.8 log₂ n h
 - G. B. Trustrum, Mrs Perkins's quilt, Proc. Cambridge Philos. Soc. 61 (1965), 7–11. The reduction of the square to
   two a×(a+i) rectangles with i ∈ {1, 2, 4} is Lemma 1 of this paper.
 - M. Szabados, Distances of group tables and Latin squares via equilateral triangle dissections, J. Combin. Theory
-  Ser. A 123 (2014), 1–7.
+  Ser. A 123 (2014), 1–7. Lemma 1 and Figure 1.
 - N. J. Cavenagh, D. M. Donovan, F. Demirkale, Orthogonal trades in complete sets of MOLS, Electron. J. Combin. 24(3)
   (2017), P3.15, arXiv:1607.04429.
 - R. Kenyon, Tiling a rectangle with the fewest squares, J. Combin. Theory Ser. A 76 (1996), 272–291: O(log) bound for

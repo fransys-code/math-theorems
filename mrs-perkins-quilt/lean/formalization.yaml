@@ -42,18 +42,18 @@ sources:
     relationship: background
     note: >-
       Previous upper bound 6 log₂(3N−1) − 10, and the reduction of the square to two a×(a+i) rectangles with i in
-      {1, 2, 4} (Lemma 1), which the proof uses. Only the first page was read.
+      {1, 2, 4} (Lemma 1), which the proof uses. Only the first page was read;
+      according to Szabados (2014), the proof examines dissections of n×(n+d) rectangles with d in {1, 2, 4}.
     author_endorsement: not-contacted
   - title: "Distances of group tables and Latin squares via equilateral triangle dissections"
     authors: ["M. Szabados"]
     id: "doi:10.1016/j.jcta.2013.10.005"
     type: paper
-    location: "J. Combin. Theory Ser. A 123 (2014), 1-7"
+    location: "J. Combin. Theory Ser. A 123 (2014), 1-7, Lemma 1 and Figure 1"
     relationship: background
     note: >-
       Recursive dissection of n×(n+3) rectangles into a few squares and one hole that is twice a smaller rectangle of
-      the same kind: an earlier instance of the scheme used here. Not read in the original, only as presented in the
-      next source.
+      the same kind, with h(n, n+3) ≤ 5 log₄ n + 3/2 for n ≥ 2: an earlier instance of the scheme used here.
     author_endorsement: not-contacted
   - title: "Orthogonal trades in complete sets of MOLS"
     authors: ["N. J. Cavenagh", "D. M. Donovan", "F. Demirkale"]
@@ -61,7 +61,7 @@ sources:
     type: paper
     location: "Lemma 5.5 and Figure 4"
     relationship: background
-    note: "Presents the construction of Szabados, which gives h(n, n+3) ≤ 3 + 5 log₄(n+1) for n ≥ 3."
+    note: "Presents the construction of Szabados, with the weaker bound h(n, n+3) ≤ 3 + 5 log₄(n+1) for n ≥ 3."
     author_endorsement: not-contacted
   - title: "Mrs Perkins's quilt"
     authors: ["J. H. Conway"]
