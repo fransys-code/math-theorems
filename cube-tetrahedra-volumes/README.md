@@ -14,8 +14,8 @@ of the *quantitative Monsky problem* for the square cut into an odd number of tr
 | 6 | 0 | classical |
 | 7 | **= 1/18** ≈ 0.0556 | proved; two different dissections attain it |
 | 8 | 1/21 ≤ Δ₃ ≤ 1/12 | lower bound proved, upper bound by an explicit dissection |
-| 9 | 1/32 ≤ Δ₃ ≤ 1/12 | idem |
-| 10 | 1/54 ≤ Δ₃ ≤ 1/12 | idem |
+| 9 | 1/32 ≤ Δ₃ ≤ 1/12 | lower bound proved; upper bound already implied by a dissection posted on MathOverflow (2025) |
+| 10 | 1/54 ≤ Δ₃ ≤ 1/12 | lower bound proved, upper bound by an explicit dissection |
 | 11 | 1/120 ≤ Δ₃ ≤ 1/36 | idem |
 | 12 | 0 | classical |
 | 13 | ≤ 1/60 | explicit dissection |
@@ -37,11 +37,15 @@ for the faces, a case analysis) and use a few finite enumerations done by `verif
 > possible. The dissections themselves are verified exactly, so the upper bounds do not depend on
 > the proofs. Novelty is not confirmed by experts. A web search on 23 November 2026 (search engine,
 > arXiv, MathWorld's "Quantitative Monsky Problem", Wikipedia's "Equidissection") found no published
-> value of Δ₃(m) and no statement of this question in dimension 3. For m = 5, it is classical that
+> value of Δ₃(m). The equal-volume question is discussed on
+> [MathOverflow](https://mathoverflow.net/questions/497330/monskys-theorem-in-3d) (2025), where an answer gives a 9-piece
+> dissection whose range is 1/12. For m = 5, it is classical that
 > the cube has a single dissection into 5 tetrahedra *whose vertices are corners of the cube*
 > (Crum Brown, 1893–94; we read a summary, not the scanned text), and the literature on minimal dissections of the cube (Hughes and Anderson
 > 1996; Below, Brehm, De Loera, Richter-Gebert 2000; De Loera, Santos, Takeuchi 2000) works in that
-> setting; we found no statement for arbitrary vertices, though it may well be folklore. We could
+> setting; that five is the minimum for arbitrary vertices is known (W. D. Smith, 2000, as reported by
+> Bliss and Su, [arXiv:math/0310142](https://arxiv.org/abs/math/0310142)); we found no published proof that the five-piece
+> dissection is unique in that setting. We could
 > not read the full text of the 1996 and 2000 papers (only abstracts and companion papers).
 > Corrections and pointers to prior work are welcome: please open an issue.
 
