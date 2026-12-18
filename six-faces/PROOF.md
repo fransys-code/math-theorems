@@ -307,10 +307,12 @@ that do not contain p, P ∩ B̄(p, r) is the cone with apex p on lk(p, P) := P 
 surface near p if and only if lk(p, P) is a circle.
 
 *Proof.* A convex polytope that contains p coincides near p with its tangent cone at p. If the link is a circle, the
-cone is a disc. Conversely, the link is a finite graph made of arcs of great circles. If a point of the link has
-valence v ≠ 2, a point q of the corresponding ray has as link the suspension of v points, and
-H₂(P, P − q) ≅ Z^{v−1} ≠ Z (or q is a point of a part of dimension 1 if v = 0). If all points have valence 2, the link
-is a union of circles, and H₁(P, P − p) ≅ H̃₀(lk) must be zero: there is only one circle. ∎
+cone is a disc. Conversely, suppose that P is a surface near p. The link is not empty: otherwise p would
+be an isolated point of P. The link is a finite graph made of arcs of great circles. If a point of the link has valence
+v ≠ 2 (the number of arcs of the link that leave it), a point q of the corresponding ray has as link the suspension of v
+points. If v ≥ 1, then H₂(P, P − q) ≅ Z^{v−1}, which is not Z; if v = 0, P is an arc near q and H₂(P, P − q) = 0. Both
+contradict that P is a surface near q. So all points have valence 2, and the link is a non-empty finite union of disjoint
+circles. Finally H₁(P, P − p) ≅ H̃₀(lk) must be zero: there is exactly one circle. ∎
 
 ### A.3 Jordan–Brouwer separation (topological surface)
 
@@ -319,7 +321,8 @@ common frontier is S. Classical reference: G. Bredon, *Topology and Geometry*, c
 Proof from F1 and F2:
 
 - We have S ⊂ S³ = R³ ∪ {∞}, and S is locally contractible (manifold). By F2, S is orientable, so H²(S; Z) = Z, and
-  F1 gives H̃₀(S³ − S) ≅ Z: there are two components, one of which contains ∞.
+  F1 gives H̃₀(S³ − S) ≅ Z: there are two components, one of which contains ∞. Removing ∞ from an
+  open connected subset of S³ does not disconnect it, so R³ − S also has exactly two components.
 - *S is the frontier of each.* Let p ∈ S not be in the closure of the component U. Choose an open **chart** disc
   D ⊂ S containing p (the image of a round open disc, whose closure is a closed disc), disjoint from adh(U).
   K = S ∖ D is a connected compact surface with non-empty boundary, locally contractible, and H²(K; Z) = 0. By F1,
@@ -419,7 +422,8 @@ positively spanned requires two opposite generators or three coplanar generators
 
 *Case K pointed.*
 
-- *Bounded octants.* S = S(relint K), by (i) and the density of relint K in K (O_s is open). We have 0 ∉ relint K, because
+- *Bounded octants.* S = S(relint K), by (i) and the density of relint K (the interior of K in its linear span) in K (O_s
+  is open). We have 0 ∉ relint K, because
   K is pointed and non-zero. If k ≥ 6, K has dimension 3 by (G) and relint K is open. If k = 4 or 5, relint K is
   relatively open in span(y₄) or span(y₄, y₅), which meets the axes only in 0 by (G). In both cases (iii) applies. The
   set S contains sign(y₄), so it is not empty.
@@ -477,8 +481,10 @@ plane at infinity is in general position.
 be the set of **empty** cells (bounded, outside T) neighbouring a segment of Σ. For c ∈ Z_Σ, the set Σ_c of the segments
 of Σ that are edges of c is non-empty, and every facet of c contains an even number of them.
 
-*Proof.* D_T is a subcomplex of D_B, and H₁(D_B) = 0: we obtain Σ, a sum of squares. Let φ be a facet of c ∈ Z_Σ. It is
-not an edge of D_T, since c ∉ T. So its coefficient in ∂Σ = a, which is the number of segments of Σ on ∂φ (B.1), is even.
+*Proof.* D_T is a subcomplex of D_B, and H₁(D_B) = 0: we obtain Σ, a sum of squares. Let φ be a facet of c ∈ Z_Σ. Let
+d be the other cell of φ. If d is unbounded, no segment of ∂φ is interior, since d is one of its neighbouring cells: the
+number of segments of Σ on ∂φ is 0. If d is bounded, φ is an edge of D_B, but not of D_T, since c ∉ T. So its coefficient
+in ∂Σ = a is 0 (mod 2). By B.1, this coefficient is the number of segments of Σ on ∂φ modulo 2, so this number is even.
 The segments of Σ neighbouring c are edges of c, hence Σ_c ≠ ∅. ∎
 
 Since 𝒜 is simple, c is a simple polytope. Its *facet graph* G\*(c), whose vertices are the facets and whose edges are the
@@ -493,12 +499,12 @@ of at most three half-spaces, hence unbounded). Then Σ = ∅, a = 0, and Theore
 
 Let c be a bounded cell, U = (u₁, …, u₆) with u_l = u_l(c), and c̄ = {x : u_l·x ≤ β_l for all l}. c is bounded if and only
 if its recession cone {δ : u_l·δ ≤ 0 for all l} is zero, if and only if the u_l positively span R³, if and only if there is
-λ > 0 with Σ λ_l u_l = 0. Let K be a 6×3 matrix whose columns form a basis of ker(U : R⁶ → R³), which has dimension 3, and
+λ > 0 with Σ λ_l u_l = 0. Let M be a 6×3 matrix whose columns form a basis of ker(U : R⁶ → R³), which has dimension 3, and
 let u\*_l be its rows.
 
 - *Duality.* {(u_l·δ)_l : δ ∈ R³} = (ker U)^⊥ = {μ : Σ μ_l u\*_l = 0}. So the vectors (u_l·δ)_l are exactly the linear
   dependences of the u\*_l.
-- *Gale points.* λ = Kw for some w ∈ R³. The points p_l = u\*_l / λ_l satisfy ⟨p_l, w⟩ = 1: they are six points of an affine
+- *Gale points.* λ = Mw for some w ∈ R³. The points p_l = u\*_l / λ_l satisfy ⟨p_l, w⟩ = 1: they are six points of an affine
   plane. μ is a linear dependence of the u\*_l if and only if ν = (μ_l λ_l) is an **affine** dependence of the p_l
   (Σ ν_l p_l = 0, Σ ν_l = 0), with the same signs.
 - *General position.* u\*_i, u\*_j, u\*_k are dependent if and only if there is δ ≠ 0 with u_l·δ = 0 for the three remaining l,
@@ -508,6 +514,9 @@ Let P = {p₁, …, p₆}, P_A = {p_l : l ∈ A}, and let h be the number of ver
 complement of A in [6] = {1, …, 6}. A point interior to conv P′ (P′ not collinear) is a convex combination with weights
 **all > 0** of the points of P′: write it as a combination of a point of conv P′ and of the barycentre of P′, with a weight
 > 0 on the latter.
+
+We say that {i, j} is an *interior pair* for c if ⋂\_{l≠i,j} h_l(c) is bounded. Two facets of c are *adjacent* if they
+share an edge of c.
 
 **Lemma B.3.**
 
@@ -580,11 +589,14 @@ central edge (if F contains it).
 
 ### B.5 Compatibility of the anchors
 
+For c ∈ Z_Σ, h(c) denotes the number h of Lemma B.4 for the cell c (not to be confused with the half-spaces h_l(c)). A
+*belt facet* of c is a facet carried by one of the h planes of the belt.
+
 **Lemma B.5.** Let c, d ∈ Z_Σ be separated by a 2-face φ ⊂ H_F, and suppose that φ is a belt facet of c. Then φ is a belt
 facet of d, with the same edges e₁, e₂, and the anchor arcs of c and of d in φ coincide.
 
 *Preliminary: reading d in the Gale diagram of c.* d and c differ only by the sign at F, so u_F(d) = −u_F(c) and
-u_l(d) = u_l(c) for l ≠ F. A basis of ker U(d) is obtained by changing the sign of row F of K. So the Gale dependences of d are
+u_l(d) = u_l(c) for l ≠ F. A basis of ker U(d) is obtained by changing the sign of row F of M. So the Gale dependences of d are
 those of c with the F coordinate changed in sign. This gives two criteria, expressed in P = P(c).
 
 - **Visibility for d.** S is visible for d if and only if (S Δ {F}, complement) is a strict Radon partition of P.
@@ -734,8 +746,9 @@ invariance of domain. If p ∈ Fⱼ, j ≠ i, then interior points of Fⱼ are i
 arc and not a circle, which contradicts A.2.
 
 **(c)** Let p be in exactly two faces i, j. The link of p is a circle made of two arcs, one per face: (ii) and (a) place p on both
-boundaries, and a simple boundary passes only once through p. The two arcs have disjoint interiors: if they overlapped along an open
-arc, they would be on the same great circle, so Hᵢ = Hⱼ, and the interiors of Fᵢ and Fⱼ would meet near p, against (ii). But two arcs
+boundaries, and a simple boundary passes only once through p. No interior point of one arc belongs to the other arc: near p, the
+points of the corresponding ray would be interior to one of the two faces and would belong to the other, against (a). In particular,
+the two arcs have disjoint interiors. But two arcs
 with disjoint interiors whose union is a circle have the same endpoints. So the two sides of Fᵢ at p are carried by the same rays as
 those of Fⱼ. If Hᵢ = Hⱼ, the two sectors are equal, which contradicts (ii), or complementary, and then i and j are adjacent and
 coplanar, which contradicts (iii). So Hᵢ ≠ Hⱼ, and the two rays, carried by Lᵢⱼ = Hᵢ ∩ Hⱼ, are opposite. Near p, S is made of two
