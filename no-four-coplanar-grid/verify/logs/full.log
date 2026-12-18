@@ -1,0 +1,83 @@
+== uniform8, tau = 1.6: plane masses, exact (planes.py)
+(1, 0, 0) 1 = 1.00000
+(0, 1, 0) 1 = 1.00000
+(0, 0, 1) 1 = 1.00000
+(1, 1, 0) 1 = 1.00000
+(1, -1, 0) 1 = 1.00000
+(1, 0, 1) 1 = 1.00000
+(1, 0, -1) 1 = 1.00000
+(0, 1, 1) 1 = 1.00000
+(0, 1, -1) 1 = 1.00000
+(1, 1, 1) 3/4 = 0.75000
+(1, 1, -1) 3/4 = 0.75000
+(1, -1, 1) 3/4 = 0.75000
+(-1, 1, 1) 3/4 = 0.75000
+height>=2: at most M/2 = 1/2 = 0.50000
+max plane mass 1.00000, after scaling by (2/1.6)^(1/3)=1.07722: 1.07722 OK (<3)
+== uniform8, tau = 1.6: plane masses and constant, exact, second program (planes2.py)
+(0, 0, 1) 1 =1.000000 at ('layer', 0)
+(0, 1, -1) 1 =1.000000 at 0
+(0, 1, 0) 1 =1.000000 at ('layer', 0)
+(0, 1, 1) 1 =1.000000 at 8
+(1, -1, -1) 3/4 =0.750000 at -4
+(1, -1, 0) 1 =1.000000 at 0
+(1, -1, 1) 3/4 =0.750000 at 4
+(1, 0, -1) 1 =1.000000 at 0
+(1, 0, 0) 1 =1.000000 at ('layer', 0)
+(1, 0, 1) 1 =1.000000 at 8
+(1, 1, -1) 3/4 =0.750000 at 4
+(1, 1, 0) 1 =1.000000 at 8
+(1, 1, 1) 3/4 =0.750000 at 12
+h>=2: sigma/h <= M/2 = 1/2 =0.500000
+P = 1 1.0
+mass M = 1 1.0
+tau 8/5 c in [1077217,1077218]e-6  s*P<3: True  (s P)=1.077217
+== uniform8, tau = 1.6: bound on T, first verifier (certify.c)
+boxes by depth: 0:120 1:96 2:152 3:288 4:400 5:650 6:880 7:80 8:58 9:52
+PASS T <= 1.6 on the support (largest accepted bound 1.599921); mass = 512/(1*8^3) = 1.000000; mass*(2/tau)^(1/3) = 1.077217; evals 5356300, 1 s
+== uniform8, tau = 1.6: bound on T, second verifier, directed rounding, all cells, no symmetry (ver.c)
+k=8 scale=1 sum rho=512 M=512/512 tau=1.5999999999999999 sym=0
+cells 512, max rectangles per chart 66
+PASS: accepted boxes 1096, boxes tried 1680, patch evaluations 44988548, failures 0, largest accepted bound 1.599981847, 2.1 s
+== seven, tau = 2.1: plane masses, exact (planes.py)
+(1, 0, 0) 477/160 = 2.98125
+(0, 1, 0) 477/160 = 2.98125
+(0, 0, 1) 477/160 = 2.98125
+(1, 1, 0) 681/640 = 1.06406
+(1, -1, 0) 1551/1280 = 1.21172
+(1, 0, 1) 681/640 = 1.06406
+(1, 0, -1) 1551/1280 = 1.21172
+(0, 1, 1) 681/640 = 1.06406
+(0, 1, -1) 1551/1280 = 1.21172
+(1, 1, 1) 2813/2460 = 1.14350
+(1, 1, -1) 1542061/1873920 = 0.82291
+(1, -1, 1) 1542061/1873920 = 0.82291
+(-1, 1, 1) 1542061/1873920 = 0.82291
+height>=2: at most M/2 = 843/512 = 1.64648
+max plane mass 2.98125, after scaling by (2/2.1)^(1/3)=0.98387: 2.93316 OK (<3)
+== seven, tau = 2.1: plane masses and constant, exact, second program (planes2.py)
+(0, 0, 1) 477/160 =2.981250 at ('layer', 0)
+(0, 1, -1) 1551/1280 =1.211719 at 0
+(0, 1, 0) 477/160 =2.981250 at ('layer', 0)
+(0, 1, 1) 681/640 =1.064062 at 8
+(1, -1, -1) 1542061/1873920 =0.822907 at -5383/732
+(1, -1, 0) 1551/1280 =1.211719 at 0
+(1, -1, 1) 1542061/1873920 =0.822907 at 5383/732
+(1, 0, -1) 1551/1280 =1.211719 at 0
+(1, 0, 0) 477/160 =2.981250 at ('layer', 0)
+(1, 0, 1) 681/640 =1.064062 at 8
+(1, 1, -1) 1542061/1873920 =0.822907 at 5383/732
+(1, 1, 0) 681/640 =1.064062 at 8
+(1, 1, 1) 2813/2460 =1.143496 at 3133/369
+h>=2: sigma/h <= M/2 = 843/512 =1.646484
+P = 477/160 2.98125
+mass M = 13173/10240 1.28642578125
+tau 21/10 c in [1265673,1265674]e-6  s*P<3: True  (s P)=2.933157
+== seven, tau = 2.1: bound on T, first verifier (certify.c)
+boxes by depth: 0:62 1:96 2:192 3:384 4:652 5:1134 6:1970 7:2012 8:3144 9:5328 10:2570 11:3212 12:3836 13:1684 14:2284 15:2966 16:62 17:44 18:24
+PASS T <= 2.1 on the support (largest accepted bound 2.099999); mass = 13173/(20*8^3) = 1.286426; mass*(2/tau)^(1/3) = 1.265673; evals 2040362348, 275 s
+== seven, tau = 2.1: bound on T, second verifier, directed rounding, all cells, no symmetry (ver.c)
+k=8 scale=20 sum rho=13173 M=13173/10240 tau=2.0999999999999996 sym=0
+cells 292, max rectangles per chart 37
+PASS: accepted boxes 16672, boxes tried 33052, patch evaluations 11264909012, failures 0, largest accepted bound 2.099996475, 1053.2 s
+ALL CHECKS PASSED (full)

@@ -10,6 +10,7 @@ Results obtained by large computer searches are in [math-computations](https://g
 |---|---|
 | [cube-tetrahedra-volumes](cube-tetrahedra-volumes) | Cutting a cube into tetrahedra of nearly equal volume: Δ₃(5) = 1/6, Δ₃(7) = 1/18 |
 | [mrs-perkins-quilt](mrs-perkins-quilt) | Tiling an N×N square by squares with no common factor: f(N) ≤ 3.6 log₂ N + 11.84 (OEIS A005670), with a Lean proof |
+| [no-four-coplanar-grid](no-four-coplanar-grid) | For large n, the n×n×n grid contains at least (1.2656 − o(1))·n points with no four coplanar (computer-assisted) |
 | [regular-kn-hexagons](regular-kn-hexagons) | The regular drawing of K_n has a hexagonal face iff n ∉ {3,…,8, 10, 12, 14}; n(6) = 15 |
 | [six-faces](six-faces) | A closed surface contained in six planes is a sphere; a polyhedral torus has at least 7 faces (known statement, proof without the usual restriction on faces) |
 | [unit-circles-nine-points](unit-circles-nine-points) | Nine points carry at most 20 unit circles: a(9) = 20 (OEIS A003829) |
