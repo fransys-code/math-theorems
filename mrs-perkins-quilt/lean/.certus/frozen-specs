@@ -3,5 +3,6 @@
 # re-freeze with tools/verify/lean_check.py freeze FILE --by NAME.
 # Challenge.lean frozen 2026-12-18T13:54:49+00:00, validated by fransys-code
 # Perkins/Defs.lean frozen 2026-12-18T13:54:49+00:00, validated by fransys-code
-23b140b0032d6b6cc89d7870f93fbdd2725c09f2d5accbb24b998391cd501343  Challenge.lean
+# Challenge.lean frozen 2026-12-18T22:56:07+00:00, validated by fransys-code
+95e2a75912dcbbcd0a75a85d4bdd4d8cf8a03b03be7b0ae4775d4b494f30b09c  Challenge.lean
 d2173d0baeb435455a9b511d960b768d5d8d3490f582fbad59fa8d3b2f15e8cf  Perkins/Defs.lean

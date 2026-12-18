@@ -2,30 +2,31 @@
 version: "v0.4"
 
 project:
-  name: "An upper bound for Mrs Perkins's quilt: f(N) ≤ 3.6 log₂ N + 11.84"
+  name: "An upper bound for Mrs Perkins's quilt: f(N) ≤ 3.5024 log₂ N + 9.3"
   description: |
     Mrs Perkins's quilt problem asks for f(N), the least number of integer squares, with no common factor, that
     tile an N×N square (OEIS A005670). Conway proved f(N) ≥ log₂ N (1964), and Trustrum proved
     f(N) ≤ 6 log₂(3N−1) − 10 for N > 2 (1965). This project proves, for every N ≥ 2,
 
-        f(N) ≤ (18/5) log₂ N + 1183997/100000,
+        f(N) ≤ 3.5024 log₂ N + 9.3,
 
-    which is smaller than Trustrum's bound for N ≥ 37. It also proves, for every n ≥ 1 and 1 ≤ i ≤ 4, that an
-    n×(n+i) rectangle can be tiled by at most (9/5) log₂ n + 1343997/200000 integer squares.
+    which is smaller than Trustrum's bound for N ≥ 16. It also proves, for every n ≥ 1 and 1 ≤ i ≤ 4, that an
+    n×(n+i) rectangle can be tiled by at most 1.7512 log₂ n + 8.72273 integer squares.
 
     Each result is stated twice: as the existence of a tiling with at most that many squares, and for the minimal
     number (f for squares, h for rectangles). Tilings are lists of squares with natural number coordinates that
     cover every unit cell of the rectangle exactly once.
 
     The proof is a strong induction on the side, driven by a finite certificate: for each gap 1 to 4 and each residue
-    modulo 144, a tiling by a few squares and one smaller near-square rectangle, or a division by a common factor.
-    The certificate and the 1,184 base cases are checked by the Lean kernel (no native_decide).
+    modulo 576, a tiling by a few squares and one smaller near-square rectangle, or a division by a common factor.
+    The certificate and 13,629 explicit tilings, 272 of them for pairs (side, gap) excepted from the bound of the
+    induction, are checked by the Lean kernel (no native_decide).
   authors: ["François Guerlez"]
   responsible_maintainers: ["François Guerlez"]
   license: "MIT"
 
 sources:
-  - title: "Upper bounds f(N) ≤ 3.6 log₂ N + 11.84 for Mrs Perkins's quilt and h(n, n+i) ≤ 1.8 log₂ n + 6.72 for 1 ≤ i ≤ 4"
+  - title: "Upper bounds f(N) ≤ 3.5024 log₂ N + 9.3 for Mrs Perkins's quilt and h(n, n+i) ≤ 1.7512 log₂ n + 8.72273 for 1 ≤ i ≤ 4"
     id: "https://github.com/fransys-code/math-theorems/tree/main/mrs-perkins-quilt"
     type: original-proof
     location: "PROOF.md, Theorem 2"
@@ -54,6 +55,16 @@ sources:
     note: >-
       Recursive dissection of n×(n+3) rectangles into a few squares and one hole that is twice a smaller rectangle of
       the same kind, with h(n, n+3) ≤ 5 log₄ n + 3/2 for n ≥ 2: an earlier instance of the scheme used here.
+    author_endorsement: not-contacted
+  - title: "Dissections of triangles and distances of groups"
+    authors: ["M. Szabados"]
+    id: "https://dspace.cuni.cz/handle/20.500.11956/55324"
+    type: other
+    location: "Master's thesis, Charles University, Prague, 2013, Sections 3.2 and 3.5"
+    relationship: background
+    note: >-
+      Section 3.5 describes a general family of recursive dissections that divide the size by 2d at each step, for a
+      fixed d, and conjectures that none of them improves the constant 5.
     author_endorsement: not-contacted
   - title: "Orthogonal trades in complete sets of MOLS"
     authors: ["N. J. Cavenagh", "D. M. Donovan", "F. Demirkale"]
@@ -123,8 +134,8 @@ review:
   status: agent-reviewed
   reviewers: ["AI agents (Claude)"]
   notes: >-
-    An AI agent compared the Lean statements with the paper statement without seeing the proof (FIDELITY.md), and
-    another reviewed PROOF.md and redid its computations with its own programs. No mathematician has reviewed the
+    An AI agent compared the Lean statements with the paper statement without seeing the proof (FIDELITY.md). Other AI
+    agents reviewed PROOF.md and redid its computations with their own programs. No mathematician has reviewed the
     proof.
 
 alignment:

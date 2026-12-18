@@ -91,7 +91,7 @@ def check_gadget(g, j):
     return thr
 
 def main():
-    args = sys.argv[1:] or [Path(__file__).resolve().parent / "data" / "certificate.json", 9, 5]
+    args = sys.argv[1:] or [Path(__file__).resolve().parent / "data" / "certificate.json", 2189, 1250]
     cert = json.load(open(args[0])); c = F(int(args[1]), int(args[2]))
     Q, J = cert['Q'], cert['J']; G = cert['gadgets']
     phi = {(s['j'], s['r']): F(s['phi']) for s in cert['states']}
@@ -175,4 +175,5 @@ def main():
     assert 4 <= 2 * c + 2 + 2 * Cp - 2 * c      # N = 2, where f(2) = 4
     print("CERTIFICATE VERIFIED")
 
-main()
+if __name__ == "__main__":
+    main()

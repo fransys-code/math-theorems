@@ -6,12 +6,12 @@ square when the sides of the squares have greatest common divisor 1 (OEIS A00567
 
 **Theorem 1.** For all N ≥ 2, f(N) ≤ (13/2)·log₃ N + 11. In particular f(N) < 4.102·log₂ N + 11.
 
-**Theorem 2.** For all N ≥ 2, f(N) ≤ (18/5)·log₂ N + 1183997/100000. Moreover, for all n ≥ 1 and
-1 ≤ i ≤ 4, h(n, n+i) ≤ (9/5)·log₂ n + 1343997/200000.
+**Theorem 2.** For all N ≥ 2, f(N) ≤ 3.5024·log₂ N + 9.3. Moreover, for all n ≥ 1 and
+1 ≤ i ≤ 4, h(n, n+i) ≤ 1.7512·log₂ n + 8.72273.
 
 Theorem 1 is proved by hand in sections 1 to 4. Theorem 2 uses the same scheme with a finite certificate
-(section 5), checked by a program and, independently, by the Lean kernel. Theorem 2 is the stronger bound
-for N ≥ 4; Theorem 1 is not a step of its proof.
+(section 5), checked by programs and, independently, by the Lean kernel. Theorem 2 is the stronger bound
+for every N ≥ 2; Theorem 1 is not a step of its proof.
 
 **Idea.** The scheme is not new. Following Trustrum, the square is cut into two squares and two copies of a rectangle a×(a+i) with
 i ∈ {1, 2, 4}. Such a rectangle is tiled by a few squares and one *hole*, again a near-square rectangle, and
@@ -134,18 +134,32 @@ for all 1 ≤ N < N₀ and j ∈ I. Then (*) holds for all N ≥ 1 and j ∈ I.
 state s′. Then m ≥ 1 and N ≥ λm with λ > 1, so m < N and h(N, N+j) ≤ k + c·log₂ m + Φ(s′) + C ≤ k + Φ(s′) − c·log₂ λ
 + c·log₂ N + C ≤ c·log₂ N + Φ(s) + C. ∎
 
+**Window lemma.** Let c and Φ be as in the Lemma, let M ≥ 1, and let Λ and B be upper bounds for λ and b over all moves
+(b = 0 for a division). Let N₁ ≥ max(N₀, ΛM + B). If (*) holds for M ≤ N < N₁ and j ∈ I, then it holds for all N ≥ M
+and j ∈ I.
+
+*Proof.* For N ≥ N₁, the rectangle left by the move has m = (N − b)/λ ≥ M, and m < N. The computation above applies. ∎
+
 ### 5.2 The certificate
 
-`data/certificate.json` has Q = 144, I = {1, 2, 3, 4}, 576 states and 152 tiles with 3 to 11 squares (counted as
-families in n and j, as in section 2; they give 229 pairs of a tile and a gap). It satisfies the Lemma with c = 9/5,
-N₀ = 297 and C = 4. The maximum of Φ is 543997/200000. Since 4 + 543997/200000 = 1343997/200000, this gives the
-bound for h(n, n+i).
+`data/certificate.json` has Q = 576, I = {1, 2, 3, 4}, 2304 states and 200 tiles with at most 12 squares (counted as
+families in n and j, as in section 2; they give 306 pairs of a tile and a gap). It satisfies the Lemma with c = 1.7512
+and N₀ = 444. Moreover λ ≤ 288, b ≤ 432, and the maximum of Φ is 5.13192.
 
-For f, take N ≥ 3 and cut the square as in section 1. Since a < N/2,
+**The bound for h.** For N < 444, (*) holds with C = 3.59081. Since 5.13192 + 3.59081 = 8.72273, the Lemma gives the bound.
 
-    f(N) ≤ 2 + 2·((9/5)(log₂ N − 1) + 1343997/200000) = (18/5)·log₂ N + 1183997/100000.
+**The bound for f.** The constant C is governed by small values of N. Take M = 40000 and N₁ = 576M + 500 = 23 040 500.
+For M ≤ N < N₁, a computation gives (*) with C = 0.26481, hence for all N ≥ M by the window lemma. Let N ≥ 2M + 4 and
+cut the square as in section 1. Then M ≤ a < N/2, and
 
-For N = 2, f(2) = 4 is below the bound. ∎
+    f(N) ≤ 2 + 2·(1.7512·(log₂ N − 1) + 5.13192 + 0.26481) < 3.5024·log₂ N + 9.3.
+
+For 3 ≤ N < 1152M, the upper bounds for h(a, a+i) found by the same computation give f(N) ≤ 3.5024·log₂ N + 6.71. The two
+ranges overlap. For N = 2, f(2) = 4 is below the bound. ∎
+
+**A better constant for h.** The same computation gives h(n, n+i) ≤ 1.7512·log₂ n + 5.3968 for all n ≥ 1 and 1 ≤ i ≤ 4:
+for n ≥ M because 5.13192 + 0.26481 = 5.39673, and for n < M because the computed upper bounds for h(n, n+i) are at most
+1.7512·log₂ n + 5. This version is not formalised.
 
 ### 5.3 What is checked by computer
 
@@ -155,13 +169,20 @@ For N = 2, f(2) = 4 is below the bound. ∎
   polynomials in n; inclusion and pairwise separation for all n from an explicit threshold;
 - for each state: integrality on the whole residue class, divisibility by e, the exact set of successors, and the
   inequality of the Lemma, with a rigorous rational lower bound for log₂ λ;
-- N₀, and (*) for the 1,184 pairs (N, j) with N < N₀, with upper bounds for h obtained from Euclid's algorithm,
-  division and tiles of the certificate only (Euclid's algorithm alone does not give C = 4).
+- N₀, and (*) with C = 3.59081 for the 1,772 pairs (N, j) with N < N₀, with upper bounds for h obtained from Euclid's algorithm,
+  division and tiles of the certificate only (Euclid's algorithm alone is not enough).
 
-The Lean proof (`lean/`) does not rely on this program. It differs in three ways: the tiles are instantiated state
-by state, the 1,184 base cases are explicit tilings, and log₂ λ is bounded below to 1/1024.
+`small_cases.c` does the computation used for f. `list_moves.py` lists the admissible moves (tiles of the certificate and
+divisions) for each state; a dynamic programme then bounds h(N, N+j) for all N < N₁ from Euclid's algorithm (for
+N < 5000) and these moves. The squares are counted in integers; only the comparison with c·log₂ N uses floating point,
+with a margin of about 0.009 on the constant 9.3.
 
-The tiles were found by enumerating dissections into at most twelve rectangles, and the moves by value iteration.
+The Lean proof (`lean/`) does not rely on these programs, and does not use the window lemma. It proves (*) by induction,
+with C = 0.26928, for all pairs (N, j) outside an explicit list of 272 exceptions. The kernel checks that every move
+avoids the exceptions, apart from finitely many N, and checks 13,629 explicit tilings (N ≤ 7 235 280) for these N and
+for the exceptions. The tiles are instantiated state by state, and log₂ λ is bounded below to 1/4096.
+
+The tiles were found by enumerating dissections into at most thirteen rectangles, and the moves by value iteration.
 Neither search is part of the proof.
 
 ## 6. Remark: the gap of the hole

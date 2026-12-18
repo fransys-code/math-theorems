@@ -4,5 +4,5 @@ All squares and rectangles have positive integer sides, parallel to the axes. h(
 squares that tile a p×q rectangle. f(N) is the least number of squares that tile the N×N square when the sides of
 the squares have greatest common divisor 1 (OEIS A005670).
 
-**Theorem 2.** For all N ≥ 2, f(N) ≤ (18/5)·log₂ N + 1183997/100000. Moreover, for all n ≥ 1 and 1 ≤ i ≤ 4,
-h(n, n+i) ≤ (9/5)·log₂ n + 1343997/200000.
+**Theorem 2.** For all N ≥ 2, f(N) ≤ (4378/1250)·log₂ N + 93/10. Moreover, for all n ≥ 1 and 1 ≤ i ≤ 4,
+h(n, n+i) ≤ (2189/1250)·log₂ n + 872273/100000.

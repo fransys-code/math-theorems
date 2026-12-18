@@ -12,24 +12,19 @@ namespace Perkins
 /-- Theorem 2 for near-square rectangles, existential form. -/
 theorem theorem_A (n : ℕ) (hn : 1 ≤ n) (i : ℕ) (hi : 1 ≤ i) (hi4 : i ≤ 4) :
     ∃ L : List Square, IsTiling n (n + i) L ∧
-      (L.length : ℝ) ≤ 9 / 5 * Real.logb 2 n + 1343997 / 200000 := by
-  obtain ⟨L, hL, hlen⟩ := good_all n hn i hi hi4
-  refine ⟨L, hL, hlen.trans ?_⟩
-  have h1 : (phi i (n % Q) : ℝ) ≤ 2719985 := by exact_mod_cast phi_le i (n % Q)
-  have h2 : (phi i (n % Q) : ℝ) / D ≤ 2719985 / 1000000 := by
-    norm_num only [D, Nat.cast_ofNat]
-    linarith
-  linarith
+      (L.length : ℝ) ≤ 2189 / 1250 * Real.logb 2 n + 872273 / 100000 := by
+  obtain ⟨L, hL, hlen, _⟩ := weak_all n hn i hi hi4
+  exact ⟨L, hL, hlen⟩
 
 /-- Theorem 2 for squares (Mrs Perkins's quilt), existential form. -/
 theorem perkins_bound (N : ℕ) (hN : 2 ≤ N) :
     ∃ L : List Square, IsTiling N N L ∧ sideGcd L = 1 ∧
-      (L.length : ℝ) ≤ 18 / 5 * Real.logb 2 N + 1183997 / 100000 := by
+      (L.length : ℝ) ≤ 4378 / 1250 * Real.logb 2 N + 93 / 10 := by
   rcases Nat.eq_or_lt_of_le hN with rfl | h3
   · refine ⟨[⟨0, 0, 1⟩, ⟨1, 0, 1⟩, ⟨0, 1, 1⟩, ⟨1, 1, 1⟩], tilingOK_spec (by decide), by decide, ?_⟩
     norm_num [Real.logb_self_eq_one]
   · obtain ⟨a, i, ha, hi, hi4, hsum, hgcd⟩ := split_coprime N h3
-    obtain ⟨L, hL, hlen⟩ := theorem_A a ha i hi hi4
+    obtain ⟨L, hL, _, hlen⟩ := weak_all a ha i hi hi4
     have ht := four_blocks ha (by omega : 0 < a + i) hL
     rw [hsum] at ht
     refine ⟨_, ht, ?_, ?_⟩
@@ -50,14 +45,14 @@ theorem perkins_bound (N : ℕ) (hN : 2 ≤ N) :
 
 /-- Theorem 2 for near-square rectangles, for the minimal number `h`. -/
 theorem h_le (n : ℕ) (hn : 1 ≤ n) (i : ℕ) (hi : 1 ≤ i) (hi4 : i ≤ 4) :
-    (h n (n + i) : ℝ) ≤ 9 / 5 * Real.logb 2 n + 1343997 / 200000 := by
+    (h n (n + i) : ℝ) ≤ 2189 / 1250 * Real.logb 2 n + 872273 / 100000 := by
   obtain ⟨L, hL, hlen⟩ := theorem_A n hn i hi hi4
   have : h n (n + i) ≤ L.length := Nat.sInf_le ⟨L, hL, rfl⟩
   exact le_trans (by exact_mod_cast this) hlen
 
 /-- Theorem 2 for squares, for the minimal number `f`. -/
 theorem f_le (N : ℕ) (hN : 2 ≤ N) :
-    (f N : ℝ) ≤ 18 / 5 * Real.logb 2 N + 1183997 / 100000 := by
+    (f N : ℝ) ≤ 4378 / 1250 * Real.logb 2 N + 93 / 10 := by
   obtain ⟨L, hL, hg, hlen⟩ := perkins_bound N hN
   have : f N ≤ L.length := Nat.sInf_le ⟨L, hL, hg, rfl⟩
   exact le_trans (by exact_mod_cast this) hlen

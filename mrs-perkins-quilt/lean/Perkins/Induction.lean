@@ -1,38 +1,38 @@
 module
 
 public import Perkins.Data.All
+public import Perkins.Data.Exceptions
 
 /-!
-# The strong induction and the reduction from the square
+# The strong induction, the bounds for all `n`, and the reduction from the square
 -/
 
 @[expose] public section
 
 namespace Perkins
 
-/-- For all `N ≥ 1` and `1 ≤ j ≤ 4`, some tiling of `N × (N+j)` satisfies the bound with potential. -/
-theorem good_all (N : ℕ) : 1 ≤ N → ∀ j, 1 ≤ j → j ≤ 4 → Good N j := by
+/-- For all `N ≥ 1` and `1 ≤ j ≤ 4`, outside the finite list `exc j`, some tiling of `N × (N+j)` satisfies the bound
+with potential. -/
+theorem good_all (N : ℕ) : 1 ≤ N → ∀ j, 1 ≤ j → j ≤ 4 → N ∉ exc j → Good N j := by
   induction N using Nat.strong_induction_on with
   | _ N IH =>
-    intro hN j hj hj4
-    rcases Nat.lt_or_ge N N0 with hlt | hge
-    · exact base_good N hN hlt j hj hj4
-    · have hr : N % Q < Q := Nat.mod_lt _ (by norm_num [Q])
-      have hmv : ∃ mv, moveOK j (N % Q) mv = true := by
-        have : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by omega
-        rcases this with rfl | rfl | rfl | rfl
-        · exact moves1_exist _ hr
-        · exact moves2_exist _ hr
-        · exact moves3_exist _ hr
-        · exact moves4_exist _ hr
-      obtain ⟨mv, ok⟩ := hmv
-      exact moveOK_spec hj hj4 hge rfl ok IH
+    intro hN j hj hj4 hx
+    have hr : N % Q < Q := Nat.mod_lt _ (by norm_num [Q])
+    have hst : ∃ it mv, stateOK j (N % Q) it mv = true := by
+      have : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by omega
+      rcases this with rfl | rfl | rfl | rfl
+      · exact states1_exist _ hr
+      · exact states2_exist _ hr
+      · exact states3_exist _ hr
+      · exact states4_exist _ hr
+    obtain ⟨it, mv, ok⟩ := hst
+    exact stateOK_spec hj hj4 hN rfl hx ok IH
 
-/-- Upper bound for the potential: `Φ ≤ 2719985 / 10⁶ = 543997 / 200000`. -/
-theorem phi_table_le : phiTable.all (fun l => l.all fun v => Nat.ble v 2719985) = true := by
+/-- Upper bound for the potential: `Φ ≤ 5.13192`. -/
+theorem phi_table_le : phiTable.all (fun l => l.all fun v => Nat.ble v 5131920) = true := by
   decide +kernel
 
-theorem phi_le (j r : ℕ) : phi j r ≤ 2719985 := by
+theorem phi_le (j r : ℕ) : phi j r ≤ 5131920 := by
   have h := phi_table_le
   simp only [List.all_eq_true, Nat.ble_eq] at h
   unfold phi
@@ -44,6 +44,24 @@ theorem phi_le (j r : ℕ) : phi j r ≤ 2719985 := by
     cases h2 : l[r]? with
     | none => simp
     | some v => exact h l (List.mem_of_getElem? h1) v (List.mem_of_getElem? h2)
+
+/-- The bounds `Weak` hold for all `n`, exceptional or not. -/
+theorem weak_all (n : ℕ) (hn : 1 ≤ n) (i : ℕ) (hi : 1 ≤ i) (hi4 : i ≤ 4) : Weak n i := by
+  by_cases hx : n ∈ exc i
+  · have : i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by omega
+    rcases this with rfl | rfl | rfl | rfl
+    · exact excRowOK_spec excTilings1_ok n hx
+    · exact excRowOK_spec excTilings2_ok n hx
+    · exact excRowOK_spec excTilings3_ok n hx
+    · exact excRowOK_spec excTilings4_ok n hx
+  · obtain ⟨L, hL, hlen⟩ := good_all n hn i hi hi4 hx
+    have h1 : (phi i (n % Q) : ℝ) ≤ 5131920 := by exact_mod_cast phi_le i (n % Q)
+    have h2 : (phi i (n % Q) : ℝ) / D ≤ 5131920 / 1000000 := by
+      norm_num only [D, Nat.cast_ofNat]
+      linarith
+    have h3 : (Cst : ℝ) / D = 269280 / 1000000 := by norm_num [Cst, D]
+    rw [h3] at hlen
+    exact ⟨L, hL, by linarith, by linarith⟩
 
 /-- `sideGcd L` divides every side. -/
 theorem sideGcd_dvd {L : List Square} {q : Square} (hq : q ∈ L) : sideGcd L ∣ q.side := by

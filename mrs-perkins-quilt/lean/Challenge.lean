@@ -11,8 +11,8 @@ definitions are those of `Perkins/Defs.lean`, which the proofs use; Comparator c
 `f N` is the least number of integer squares, with no common factor, that tile the `N × N` square (OEIS A005670).
 `h W H` is the least number of integer squares that tile the `W × H` rectangle. The results are
 
-* `f N ≤ (18/5) log₂ N + 11.83997` for all `N ≥ 2` (`perkins_bound`, `f_le`);
-* `h n (n + i) ≤ (9/5) log₂ n + 6.719985` for all `n ≥ 1` and `1 ≤ i ≤ 4` (`theorem_A`, `h_le`).
+* `f N ≤ 3.5024 log₂ N + 9.3` for all `N ≥ 2` (`perkins_bound`, `f_le`);
+* `h n (n + i) ≤ 1.7512 log₂ n + 8.72273` for all `n ≥ 1` and `1 ≤ i ≤ 4` (`theorem_A`, `h_le`).
 
 The rectangle of width `W` and height `H` is seen as the set of unit cells `[a, a+1) × [b, b+1)` with `a < W` and
 `b < H`. `h` and `f` are infima of sets of natural numbers, and `sInf ∅ = 0`. The existential statements show that
@@ -59,19 +59,19 @@ noncomputable def f (N : ℕ) : ℕ := sInf {k | ∃ L, IsTiling N N L ∧ sideG
 /-- Theorem 2 for near-square rectangles, existential form. -/
 theorem theorem_A (n : ℕ) (hn : 1 ≤ n) (i : ℕ) (hi : 1 ≤ i) (hi4 : i ≤ 4) :
     ∃ L : List Square, IsTiling n (n + i) L ∧
-      (L.length : ℝ) ≤ 9 / 5 * Real.logb 2 n + 1343997 / 200000 := sorry
+      (L.length : ℝ) ≤ 2189 / 1250 * Real.logb 2 n + 872273 / 100000 := sorry
 
 /-- Theorem 2 for squares (Mrs Perkins's quilt), existential form. -/
 theorem perkins_bound (N : ℕ) (hN : 2 ≤ N) :
     ∃ L : List Square, IsTiling N N L ∧ sideGcd L = 1 ∧
-      (L.length : ℝ) ≤ 18 / 5 * Real.logb 2 N + 1183997 / 100000 := sorry
+      (L.length : ℝ) ≤ 4378 / 1250 * Real.logb 2 N + 93 / 10 := sorry
 
 /-- Theorem 2 for near-square rectangles, for the minimal number `h`. -/
 theorem h_le (n : ℕ) (hn : 1 ≤ n) (i : ℕ) (hi : 1 ≤ i) (hi4 : i ≤ 4) :
-    (h n (n + i) : ℝ) ≤ 9 / 5 * Real.logb 2 n + 1343997 / 200000 := sorry
+    (h n (n + i) : ℝ) ≤ 2189 / 1250 * Real.logb 2 n + 872273 / 100000 := sorry
 
 /-- Theorem 2 for squares, for the minimal number `f`. -/
 theorem f_le (N : ℕ) (hN : 2 ≤ N) :
-    (f N : ℝ) ≤ 18 / 5 * Real.logb 2 N + 1183997 / 100000 := sorry
+    (f N : ℝ) ≤ 4378 / 1250 * Real.logb 2 N + 93 / 10 := sorry
 
 end Perkins
