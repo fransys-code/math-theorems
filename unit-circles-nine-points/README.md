@@ -8,7 +8,16 @@ a(3..8) = 1, 4, 4, 8, 12, 16 (Harborth and Mengersen 1986; Harborth 1985 for n =
 | n | a(n) | status |
 |---|---|---|
 | 9 | **= 20** | lower bound: certified configuration; upper bound: computer-assisted proof ([PROOF.md](PROOF.md)) |
-| 10 | **24 ≤ a(10) ≤ 26** | lower bound: certified configuration; upper bound: search, 16 structures with 26 circles undecided |
+| 10 | **24 ≤ a(10) ≤ 26** | our bounds, superseded: a(10) = 25 is announced elsewhere (see below). Lower bound: certified configuration; upper bound: search, 16 structures with 26 circles undecided |
+
+**Earlier and later work.** The value a(9) = 20 is not new: S. Mahajan and P. Chopra published it in July 2026, with a
+certified configuration and an upper-bound proof
+([page](https://siddhartha-mahajan.github.io/math/a003829-unit-circles/)). Our search of November 2026 had not found it.
+What we give here is another proof. The rhombus rule used below is not new either: Harborth
+already uses such relations in his proof of a(8) = 16 (1985). For ten points, the
+[erdos-frontier-atlas](https://github.com/techno-optimist/erdos-frontier-atlas) (December 2026) announces a(10) = 25, so
+the lower bound 24 in the table is superseded. We confirmed the lower bound a(10) ≥ 25 by certified interval
+computations (not included here); we have not checked the upper bound a(10) ≤ 25. That work reuses data from this project.
 
 The proof of a(9) ≤ 20 in one paragraph: keeping 3 points on each circle gives an incidence
 structure; an exact linear rule (if two unit circles centred at x2 and x4 both pass through x1 and
@@ -25,11 +34,11 @@ the same sum (acute and interleaved if the sum has modulus < 1, in a "mixed" ord
 > order-type enumeration) with identical results, and the hand proof of the lemma was checked by a
 > second AI agent and re-proved independently. **No human referee has read the proof, and it is not
 > formalised.** The two implementations share two external tools: pynauty (isomorphism rejection)
-> and Singular (Gröbner bases). To our knowledge the values a(9) = 20 and the bounds for a(10) are
-> new: OEIS A003829 stops at a(8) (checked on 24 November 2026), and we found no other source.
-> Corrections and pointers to prior work are welcome: please open an issue.
+> and Singular (Gröbner bases). An earlier version of this
+> page said that a(9) = 20 was new to our knowledge; that was wrong, see "Earlier and later work" (corrected on
+> 18 December 2026). Corrections and pointers to prior work are welcome: please open an issue.
 
-*Résumé en français : a(n) est le nombre maximal de cercles de rayon 1 passant chacun par au moins
+*Résumé en français (a(9) = 20 avait déjà été publié par Mahajan et Chopra en juillet 2026 ; nous en donnons une autre preuve. Pour 10 points, a(10) = 25 est annoncé par l'erdos-frontier-atlas) : a(n) est le nombre maximal de cercles de rayon 1 passant chacun par au moins
 trois points d'un ensemble de n points du plan (OEIS A003829, problème d'Erdős n° 104 ; valeurs
 connues jusqu'à n = 8). Nous démontrons a(9) = 20 et 24 ≤ a(10) ≤ 26. La configuration de 9 points
 et 20 cercles est certifiée (arithmétique d'intervalles). La majoration est une preuve assistée par
@@ -37,7 +46,7 @@ ordinateur : règle linéaire du losange, 22 structures restantes, 21 exclues pa
 dernière (S\*) par un lemme sur deux triplets de nombres complexes de module 1 de même somme et
 l'énumération de 105 660 ordres circulaires. Tous les calculs ont été refaits par un code écrit
 indépendamment ; le lemme est démontré à la main et relu par un second agent d'IA, mais ni relu par
-un mathématicien ni formalisé. Nouveauté vérifiée seulement par recherche bibliographique rapide.*
+un mathématicien ni formalisé.*
 
 Figures and explanations (French / English): https://totocaedres.fransys.io/pistes/cercles-unite/notre-travail
 
@@ -164,6 +173,10 @@ came after.
 
 - H. Harborth, L. Mengersen, Discrete Mathematics 60 (1986): a(n) for n ≤ 7.
 - H. Harborth, 3rd Colloquium on Discrete Geometry, Salzburg (May 1985), pp. 163–168: a(8) = 16.
+- S. Mahajan, P. Chopra, Nine points in the unit-circle problem (July 2026),
+  https://siddhartha-mahajan.github.io/math/a003829-unit-circles/ : a(9) = 20, before this project.
+- erdos-frontier-atlas, `certificates/erdos-104-ten` (December 2026),
+  https://github.com/techno-optimist/erdos-frontier-atlas : a(10) = 25 announced.
 - P. Erdős, G. Purdy, Extremal problems in combinatorial geometry, in Handbook of Combinatorics (1995).
 - OEIS A003829, https://oeis.org/A003829 ; Erdős problem #104, https://www.erdosproblems.com/104
 

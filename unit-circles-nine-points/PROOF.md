@@ -6,6 +6,9 @@ a(3..8) = 1, 4, 4, 8, 12, 16 (Harborth and Mengersen 1986 for n ≤ 7, Harborth 
 
 **Theorem.** a(9) = 20. Moreover 24 ≤ a(10) ≤ 26.
 
+(The value a(9) = 20 was first published by S. Mahajan and P. Chopra in July 2026; this is another proof. The bounds for
+a(10) are superseded: a(10) = 25 is announced in the erdos-frontier-atlas, December 2026. See `README.md`.)
+
 The lower bounds are explicit configurations (section 5). The upper bound a(9) ≤ 20 has four
 steps:
 
