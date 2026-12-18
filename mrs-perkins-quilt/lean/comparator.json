@@ -1,0 +1,3 @@
+{"challenge_module": "Challenge", "solution_module": "Solution",
+ "theorem_names": ["Perkins.theorem_A", "Perkins.perkins_bound", "Perkins.h_le", "Perkins.f_le"],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]}

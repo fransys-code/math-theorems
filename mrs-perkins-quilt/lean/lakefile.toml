@@ -1,0 +1,23 @@
+name = "Perkins"
+version = "0.1.0"
+defaultTargets = ["Perkins", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Perkins"
+
+# Statements without proof: not part of the default target.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

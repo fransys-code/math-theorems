@@ -1,0 +1,114 @@
+# Mrs Perkins's quilt: f(N) ≤ 3.6 log₂ N + 11.84
+
+Let **f(N)** be the least number of integer squares, with no common factor, that tile an N×N square
+([OEIS A005670](https://oeis.org/A005670), "Mrs Perkins's quilt"). Trustrum proved in 1965 that
+f(N) ≤ 6 log₂(3N−1) − 10 < 6 log₂ N for N > 2, and Conway that f(N) ≥ log₂ N. We prove two bounds with a smaller
+constant, for all N ≥ 2:
+
+| | Bound | Proof |
+|---|---|---|
+| Theorem 1 | f(N) ≤ (13/2) log₃ N + 11 < **4.102 log₂ N + 11** | by hand, twelve tiles and one table; not formalised |
+| Theorem 2 | f(N) ≤ (18/5) log₂ N + 1183997/100000, i.e. **3.6 log₂ N + 11.84** | finite certificate; formalised in Lean 4 |
+
+Theorem 2 also gives h(n, n+i) ≤ 1.8 log₂ n + 6.72 for n ≥ 1 and 1 ≤ i ≤ 4, where h(p, q) is the least number of
+squares that tile a p×q rectangle. Because of the additive constants, these bounds are smaller than
+Trustrum's only for N ≥ 68 (Theorem 1) and N ≥ 37 (Theorem 2). Theorem 1 does not imply Theorem 2. Full proof: [PROOF.md](PROOF.md).
+
+The proof in one paragraph: following Trustrum, the square is cut into two squares and two copies of a rectangle
+a×(a+i) with i = 1, 2 or 4. Such a rectangle is tiled by a few squares and one smaller near-square rectangle, the
+hole. The tiling is chosen according to the residue of the side (modulo 18 for Theorem 1, modulo 144 for Theorem 2)
+so that the two sides of the hole have a common factor, at once or, in some cases of Theorem 1, after further
+steps. Dividing by this factor shrinks the problem at no cost, and an induction gives the bound.
+
+> **Status.** The tiles, the proofs, the programs and the Lean formalisation were produced with the help of an AI
+> assistant. **No human mathematician has reviewed them.** Theorem 2 is checked by the Lean kernel, so what remains
+> to be read is the statement (`lean/Perkins/Defs.lean` and `lean/Challenge.lean`, about 70 lines). Theorem 1 is not
+> formalised. A second AI agent reviewed `PROOF.md` and redid its computations with its own programs; it found no
+> mathematical error. To our knowledge both bounds are new: we found no earlier improvement of the constant 6
+> (search of 18 December 2026). We could read only the first page of Trustrum's paper, and not Conway's paper nor
+> the full text of Zeng's note. Corrections and pointers to prior work are welcome: please open an issue.
+
+*Résumé en français : f(N) est le nombre minimal de carrés entiers, sans facteur commun, qui pavent un carré N×N
+(OEIS A005670). Trustrum a démontré en 1965 f(N) < 6 log₂ N pour N > 2. Nous démontrons, pour tout N ≥ 2,
+f(N) ≤ (13/2) log₃ N + 11 (moins de 4,102 log₂ N + 11), à la main avec douze motifs, puis
+f(N) ≤ 3,6 log₂ N + 11,84 avec un certificat fini ; ce second résultat est formalisé en Lean 4. Aucun mathématicien
+humain n'a relu ces preuves. Nouveauté à notre connaissance seulement.*
+
+## Files
+
+- `PROOF.md`: the two proofs.
+- `data/twelve_tiles.json`: the tiles of Theorem 1. A coordinate `[u, v]` means un + vj, a room is
+  `[x, y, width, height]`, and W = an + dj.
+- `data/certificate.json`: the certificate of Theorem 2 (576 states, 152 tiles). The format is described in
+  `verify_certificate.py`.
+- `verify_short_proof.py`: checks Theorem 1. It reads the table of tiles from `PROOF.md`; the induction table and the
+  base cases are transcribed in the program, which checks their arithmetic and the tilings they produce.
+- `verify_certificate.py`: checks the certificate of Theorem 2 in exact arithmetic.
+- `lean/`: the Lean 4 proof of Theorem 2; see [lean/README.md](lean/README.md).
+
+## Verification
+
+Python 3.9 or later, standard library only. Both programs take a few seconds.
+
+```bash
+python3 verify_short_proof.py
+python3 verify_certificate.py
+```
+
+Outputs obtained (Python 3.12):
+
+```
+$ python3 verify_short_proof.py
+12 tiles: valid for all n, j > 0, and equal to the table of PROOF.md
+induction table: arithmetic correct
+10000 rectangles: tilings valid and within the bounds
+15 base cases (gap, N, squares): [(1, 1, 2), (1, 2, 3), (2, 1, 3), (2, 3, 4), (2, 5, 5), (2, 11, 8), (4, 1, 5), (4, 3, 5), (4, 5, 6), (4, 7, 6), (4, 9, 7), (4, 11, 7), (4, 13, 8), (4, 15, 8), (4, 23, 10)]
+3498 squares: tilings valid, gcd 1, within 13/2 log3 N + 11
+SHORT PROOF CHECKED
+```
+
+```
+$ python3 verify_certificate.py
+OK: 576 states, 152 tiles (229 pairs tile-gap) checked
+c = 9/5; least margin 0.010000; N0 = 297; C = 4; max Phi = 543997/200000
+For all n >= 1 and 1 <= i <= 4: h(n, n+i) <= 9/5 log2 n + 1343997/200000
+For all N >= 2: f(N) <= 18/5 log2 N + 1183997/100000
+CERTIFICATE VERIFIED
+```
+
+Lean (needs [elan](https://github.com/leanprover/elan); the first command downloads Mathlib):
+
+```bash
+cd lean
+lake exe cache get
+lake build
+```
+
+## Room for improvement
+
+We do not expect 3.6 to be optimal. The best known values collected by Pegg for N ≤ 40000 suggest about 2.7 log₂ N for f, and Zeng reports
+numerical evidence for about 1.23 log₂ n for h(n, n+1), against 1.8 log₂ n here.
+
+## References
+
+- J. H. Conway, Mrs Perkins's quilt, Proc. Cambridge Philos. Soc. 60 (1964), 363–368.
+- G. B. Trustrum, Mrs Perkins's quilt, Proc. Cambridge Philos. Soc. 61 (1965), 7–11. The reduction of the square to
+  two a×(a+i) rectangles with i ∈ {1, 2, 4} is Lemma 1 of this paper.
+- R. Kenyon, Tiling a rectangle with the fewest squares, J. Combin. Theory Ser. A 76 (1996), 272–291: O(log) bound for
+  all rectangles, with a constant that is not computed; asks for the best constants.
+- R. L. Brooks, C. A. B. Smith, A. H. Stone, W. T. Tutte, The dissection of rectangles into squares, Duke Math. J. 7
+  (1940), 312–340.
+- D. Fomin, arXiv:2103.10523 (2021): improves the lower bound to about 1.113 log₂ N.
+- E. Pegg Jr., post on Mrs. Perkins's quilts, Wolfram Community, 2017, https://community.wolfram.com/groups/-/m/t/1139715
+- C. Zeng, A logarithmic asymptotic bound and combinatorial invariants for OEIS A279317, Zenodo, 2026,
+  doi:10.5281/zenodo.22733643.
+- F. Majchrzak, Two-port substitution and the growth of the smallest current in planar networks, Zenodo, 2026,
+  doi:10.5281/zenodo.24497699: related technique, for a different extremal problem.
+
+## Acknowledgements
+
+The search, the proofs and the verification code were written with the help of Claude (Anthropic).
+
+## Licence
+
+Code: MIT (`LICENSE`). Data in `data/`: CC BY 4.0 (`LICENSE-DATA.md`).

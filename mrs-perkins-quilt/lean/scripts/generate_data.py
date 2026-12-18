@@ -1,0 +1,175 @@
+"""Generates the Lean data files `Perkins/Data/*.lean` from `data/certificate.json`.
+
+Nothing here has to be trusted: Lean rechecks everything in its kernel (`moveOK`, `baseTableOK`).
+Usage (from anywhere): python3 -I lean/scripts/generate_data.py
+"""
+import json
+from fractions import Fraction as F
+from functools import lru_cache
+from math import gcd
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CERT = ROOT.parent / "data" / "certificate.json"
+OUT = ROOT / "Perkins" / "Data"
+Q, J, N0, K, D, C = 144, 4, 297, 1024, 10**6, 4
+MOVE_CHUNK, BASE_CHUNK = 24, 37          # chunk sizes (one chunk = one file)
+
+cert = json.loads(CERT.read_text())
+assert cert["Q"] == Q and cert["J"] == J
+G = cert["gadgets"]
+ST = {(s["j"], s["r"]): s for s in cert["states"]}
+PHI = {}
+for key, s in ST.items():
+    v = F(s["phi"]) * D
+    assert v.denominator == 1 and v >= 0
+    PHI[key] = int(v)
+
+def mlog(f):                              # largest m with 2^m <= f^K
+    return (f ** K).bit_length() - 1
+
+def ineq(k, p, p2, m):
+    return 5 * K * (D * k + p2) <= 9 * D * m + 5 * K * p
+
+# ---------------------------------------------------------------- moves
+def integer(v):
+    assert v.denominator == 1 and v >= 0, v
+    return int(v)
+
+def aff(p): return "⟨%d, %d⟩" % p
+
+def move(j, r):
+    s = ST[j, r]; e = s["e"]
+    if s["g"] < 0:
+        return ".homot %d %d" % (e, mlog(e))
+    g = G[str(s["g"])]; a, bs = F(g["a"]), F(g["bs"]); i = a * j
+    t0 = 0
+    while r + Q * t0 < N0: t0 += 1
+    n0, dn = (r + Q * t0 - bs * i) / a, F(Q) / a
+    inst = lambda c: (integer(F(c[0]) * n0 + F(c[1]) * i), integer(F(c[0]) * dn))
+    rooms = [tuple(inst(c) for c in rm) for rm in g["rooms"]]
+    h = rooms[g["hole"]]
+    n, ii = (integer(n0), integer(dn)), integer(i)
+    assert h[2] == n and h[3] == (n[0] + ii, n[1]), "hole is not n x (n+i)"
+    sq = [q for k, q in enumerate(rooms) if k != g["hole"]]
+    assert all(q[2] == q[3] for q in sq)
+    ai = integer(a)
+    per = Q // gcd(Q, n[1] // e)
+    m = mlog(ai * e)
+    for u in range(per):
+        assert ineq(len(sq), PHI[j, r], PHI[ii // e, (n[0] // e + n[1] // e * u) % Q], m)
+    body = ", ".join("⟨%s, %s, %s⟩" % (aff(q[0]), aff(q[1]), aff(q[2])) for q in sq)
+    return ".gadget ⟨%d, [%s], %s, %s, %s, %d, %d, %d, %d, %d⟩" % (
+        t0, body, aff(h[0]), aff(h[1]), aff(n), ii, ai, e, per, m)
+
+# ---------------------------------------------------------------- base cases (dynamic programming)
+def euclid_tiles(W, H, x0=0, y0=0):
+    out = []
+    while W and H:
+        if W <= H:
+            out += [(x0, y0 + t * W, W) for t in range(H // W)]; y0 += (H // W) * W; H %= W
+        else:
+            out += [(x0 + t * H, y0, H) for t in range(W // H)]; x0 += (W // H) * H; W %= H
+    return out
+
+def is_tiling(W, H, pieces):
+    if any(w <= 0 or h <= 0 or x < 0 or y < 0 or x + w > W or y + h > H for x, y, w, h in pieces): return False
+    if sum(w * h for _, _, w, h in pieces) != W * H: return False
+    return all(p[0] + p[2] <= q[0] or q[0] + q[2] <= p[0] or p[1] + p[3] <= q[1] or q[1] + q[3] <= p[1]
+               for k, p in enumerate(pieces) for q in pieces[:k])
+
+@lru_cache(maxsize=None)
+def base(N, j):
+    best = euclid_tiles(N, N + j)
+    for e in range(2, j + 1):
+        if j % e == 0 and N % e == 0:
+            t = base(N // e, j // e)
+            if len(t) < len(best): best = [(x * e, y * e, s * e) for x, y, s in t]
+    for g in G.values():
+        a, bs = F(g["a"]), F(g["bs"]); i = a * j
+        n = (N - bs * i) / a
+        if i.denominator != 1 or n.denominator != 1 or n < 1: continue
+        rooms = [[F(c[0]) * n + F(c[1]) * i for c in rm] for rm in g["rooms"]]
+        if any(v.denominator != 1 for rm in rooms for v in rm): continue
+        rooms = [tuple(map(int, rm)) for rm in rooms]
+        if g["k"] + 1 >= len(best) or not is_tiling(N, N + j, rooms): continue
+        n, i = int(n), int(i); hx, hy, w, h = rooms[g["hole"]]
+        assert (w, h) == (n, n + i)
+        hole = euclid_tiles(n, n + i)
+        for e in range(1, i + 1):
+            if i % e == 0 and n % e == 0 and i // e <= J:
+                t = base(n // e, i // e)
+                if len(t) < len(hole): hole = [(x * e, y * e, s * e) for x, y, s in t]
+        if g["k"] + len(hole) < len(best):
+            best = [(x, y, w) for k, (x, y, w, h) in enumerate(rooms) if k != g["hole"]] + \
+                   [(hx + x, hy + y, s) for x, y, s in hole]
+    return best
+
+def base_row(N):
+    m = mlog(N); cols = []
+    for j in range(1, J + 1):
+        S = base(N, j)
+        assert is_tiling(N, N + j, [(x, y, s, s) for x, y, s in S])
+        assert ineq(len(S), PHI[j, N % Q] + C * D, 0, m), (N, j, len(S))
+        cols.append("[" + ", ".join("⟨%d, %d, %d⟩" % q for q in S) + "]")
+    return "  (%d, %s)" % (m, ",\n    ".join(cols))
+
+# ---------------------------------------------------------------- output
+HEAD = "/- Generated by `scripts/generate_data.py`: do not edit by hand. -/\n"
+def write(name, text):
+    (OUT / (name + ".lean")).write_text(HEAD + text)
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob("*.lean"): old.unlink()
+    rows = ",\n".join("  [" + ", ".join(str(PHI[j, r]) for r in range(Q)) + "]" for j in range(1, J + 1))
+    write("Phi", """
+namespace Perkins
+
+/-- The potential multiplied by `10 ^ 6`: row `j - 1`, column `N mod 144`. -/
+def phiTable : List (List Nat) := [
+%s]
+
+/-- `phi j r = 10 ^ 6 · Φ(j, r)`. -/
+def phi (j r : Nat) : Nat := (phiTable.getD (j - 1) []).getD r 0
+
+end Perkins
+""" % rows)
+    opts = "set_option maxRecDepth 100000\nset_option exponentiation.threshold 100000\n"
+    names = []; mv = {}; bs = []
+    for j in range(1, J + 1):
+        mv[j] = []
+        for lo in range(0, Q, MOVE_CHUNK):
+            nm = "Moves%d_%03d" % (j, lo); names.append(nm); mv[j].append((lo, nm))
+            body = ",\n".join("  " + move(j, r) for r in range(lo, min(Q, lo + MOVE_CHUNK)))
+            write(nm, "import Perkins.Certificate\n\n%s\nnamespace Perkins\n\ndef moves%d_%d : List Move := [\n%s]\n\n"
+                  "theorem moves%d_%d_ok : movesOK %d %d moves%d_%d = true := by decide +kernel\n\nend Perkins\n"
+                  % (opts, j, lo, body, j, lo, j, lo, j, lo))
+    for lo in range(1, N0, BASE_CHUNK):
+        hi = min(N0, lo + BASE_CHUNK); nm = "Base_%03d" % lo; names.append(nm); bs.append((lo, hi))
+        body = ",\n".join(base_row(N) for N in range(lo, hi))
+        write(nm, "import Perkins.Certificate\n\n%s\nnamespace Perkins\n\n"
+              "def base_%d : List (ℕ × List Square × List Square × List Square × List Square) := [\n%s]\n\n"
+              "theorem base_%d_ok : baseTableOK %d base_%d = true := by decide +kernel\n\nend Perkins\n"
+              % (opts, lo, body, lo, lo, lo))
+    # assembly
+    out = "".join("import Perkins.Data.%s\n" % n for n in names) + "\nnamespace Perkins\n\n"
+    out += "theorem base_good (N : ℕ) (h1 : 1 ≤ N) (h2 : N < N0) : ∀ j, 1 ≤ j → j ≤ 4 → Good N j := by\n" \
+           "  simp only [N0] at h2\n"
+    for lo, hi in bs:
+        out += "  by_cases h_%d : N < %d\n  · exact baseTableOK_spec (by norm_num) base_%d_ok N (by omega) " \
+               "(lt_of_lt_of_eq h_%d (by decide +kernel))\n" % (lo, hi, lo, lo)
+    out += "  omega\n\n"
+    for j in range(1, J + 1):
+        out += "theorem moves%d_exist (r : ℕ) (hr : r < Q) : ∃ mv, moveOK %d r mv = true := by\n" \
+               "  simp only [Q] at hr\n" % (j, j)
+        for lo, _ in mv[j]:
+            out += "  by_cases h_%d : r < %d\n  · exact movesOK_spec moves%d_%d_ok r (by omega) " \
+                   "(lt_of_lt_of_eq h_%d (by decide +kernel))\n" % (lo, min(Q, lo + MOVE_CHUNK), j, lo, lo)
+        out += "  omega\n\n"
+    out += "end Perkins\n"
+    write("All", out)
+    print("max phi =", max(PHI.values()), "; files:", len(names) + 2,
+          "; squares in base cases:", sum(len(base(N, j)) for N in range(1, N0) for j in range(1, J + 1)))
+
+main()
