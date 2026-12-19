@@ -15,8 +15,8 @@
 > **Status.** The proofs, the programs, the Lean code and the text were produced with the help of an AI system (Claude, Anthropic).
 > Other AI agents reviewed them and redid the computations with their own programs. **No human mathematician has reviewed them.**
 > We searched for earlier statements of these results on 19 December 2026 and cite what we found; several older papers were not accessible to us.
-> A preprint of F. Majchrzak (doi:10.5281/zenodo.25242968), which we have not checked, announces a bound for spanning trees that would
-> improve 2.3113 to about 2.347. Corrections and pointers to earlier work are welcome: please open an issue.
+> A preprint of F. Majchrzak (doi:10.5281/zenodo.25242968, not peer reviewed) announces a bound for spanning trees that, with our
+> argument, implies f(N) > 2.3474 log₂ N + 0.1737 for all N ≥ 2. An AI agent checked its proof for us and found no gap. Corrections and pointers to earlier work are welcome: please open an issue.
 
 ## Files and checks
 
