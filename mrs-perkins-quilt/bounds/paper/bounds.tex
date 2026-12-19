@@ -28,7 +28,7 @@ Let $f(N)$ be the least number of integer squares, with no common factor, that t
 We prove $f(N)>2.2749\log_2N+1$ for all $N\ge2$: a prime tiling by $k$ squares gives a planar multigraph with $k+1$ edges whose number of
 spanning trees is a multiple of $2N^2$. A finer, computer-assisted bound for spanning trees of planar multigraphs gives $f(N)>2.3113\log_2N+0.15$.
 In the other direction, a finite certificate gives $f(N)\le3.1246\log_2N+12.48$ for all $N\ge2$; this bound is formalized in Lean~4. A second certificate
-gives $f(N)\le(2.836+\varepsilon)\log_2N$ for almost all~$N$, for every $\varepsilon>0$. We also prove $\liminf f(N)/\log_2N\le\pi\log2/\mathbf G=2.3774\ldots$, where $\mathbf G$ is Catalan's constant, with tilings obtained from a square lattice rolled up in a spiral. Trustrum's bound of 1965 was $6\log_2N$. We also give a bound $4.102\log_2N+11$ whose
+gives $f(N)\le(2.836+\varepsilon)\log_2N$ for almost all~$N$, for every $\varepsilon>0$. We also prove $\liminf f(N)/\log_2N\le\pi\log2/\mathbf G\approx2.3774$, where $\mathbf G$ is Catalan's constant, with tilings obtained from a square lattice rolled up in a spiral; this result is also formalized in Lean~4. Trustrum's bound of 1965 was $6\log_2N$. We also give a bound $4.102\log_2N+11$ whose
 proof can be checked by hand, and we show that tilings obtained by successive edge-to-edge cuts need at least about $2.8808\log_2N$ squares.
 \end{abstract}
 
@@ -59,7 +59,7 @@ For every $\varepsilon>0$, the set of $N$ with $f(N)>(2.836+\varepsilon)\log_2N$
 \end{theorem}
 
 \begin{theorem}\label{thm:liminf}
-$\displaystyle\liminf_{N\to\infty}\frac{f(N)}{\log_2N}\le\frac{\pi\log2}{\mathbf G}=2.3774\ldots$, where $\mathbf G=0.91596\ldots$ is Catalan's constant.
+$\displaystyle\liminf_{N\to\infty}\frac{f(N)}{\log_2N}\le\frac{\pi\log2}{\mathbf G}\approx2.3774$, where $\mathbf G=0.91596\ldots$ is Catalan's constant.
 \end{theorem}
 
 So $2.3113\le\liminf f(N)/\log_2N\le2.3774$ and $\limsup f(N)/\log_2N\le3.1246$; we do not know whether the limit exists. Under a conjecture attributed to Kenyon on planar graphs, the lower limit is $\pi\log2/\mathbf G$ (Remark~\ref{rem:kenyon}).
@@ -350,7 +350,7 @@ The classes are refined only where this lowers~$c$. With a single modulus the sa
 The certificate of Theorem~\ref{thm:long} is accepted by two programs that use different methods for the geometry, the partition and the logarithms. As a further test, a third program followed the certificate and built the tilings for $3\le N<1500$ and for $1000$ random $N$ up to $10^{61}$; it checked directly that they
 are prime tilings and satisfy the bound. The inequalities of Lemma~\ref{lem:local} were checked by two programs written separately.
 
-The following statements are formalized in Lean~4 with Mathlib, without \texttt{native\_decide}; the proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: $f(N)>2\log_2N$ for $N\ge2$; Theorem~\ref{thm:long}, with the constant $12.47606$ and the full certificate; and the bounds $3.30\log_2N+16.36$ and $3.5024\log_2N+9.3$, with smaller certificates. The other results are not formalized. In Lean the squares have integer corners. This is no restriction: the left side of a square lies on the left side of the rectangle or touches the right side of another square, so by induction its abscissa is a sum of sides; the same holds for ordinates.
+The following statements are formalized in Lean~4 with Mathlib, without \texttt{native\_decide}; the proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: $f(N)>2\log_2N$ for $N\ge2$; Theorem~\ref{thm:long}, with the constant $12.47606$ and the full certificate; Theorem~\ref{thm:liminf}, together with the existence, for every $\varepsilon>0$, of infinitely many $N$ with a prime tiling by at most $(\pi\log2/\mathbf G+\varepsilon)\log_2N$ squares; and the bounds $3.30\log_2N+16.36$ and $3.5024\log_2N+9.3$, with smaller certificates. The other results are not formalized. In Lean the squares have integer corners. This is no restriction: the left side of a square lies on the left side of the rectangle or touches the right side of another square, so by induction its abscissa is a sum of sides; the same holds for ordinates.
 
 The certificates, the programs and the Lean projects are available at \url{https://github.com/fransys-code/math-theorems/tree/main/mrs-perkins-quilt/bounds}.
 
@@ -431,9 +431,9 @@ Scale $A$ by $N_B$ and replace the square of side $sN_B$ by $B$ scaled by~$s$. L
 In this section we prove Theorem~\ref{thm:liminf}. If a rectangle $a\times b$ has a prime tiling by $k$ squares, then $f(a+b)\le2k+2$: put squares of sides $a$ and $b$ on the diagonal, and two copies of the rectangle in the other corners.
 
 \paragraph{The network.} Let $n\ge2$ and $V=n^2$. Let $\Sigma$ be the graph with vertices $0,\dots,V-1$ and edges $\{i,i+1\}$ for $0\le i<V-1$ and $\{i,i+n\}$ for $0\le i<V-n$: a square lattice rolled up in a spiral. Draw it on a cylinder, with $i$ at angle $2\pi i/n$ and height $i/n$. The vertices
-$0,\dots,n-1$ lie on the face at the lower end, bounded by the cycle $0,1,\dots,n-1,n,0$. So we can put a new vertex $t$ in this face and, without crossing, join it to these vertices. For $1\le j<n$ let the edge $\{j,t\}$ have conductance $x_j>0$; the other edges have conductance~$1$. The poles are $0$ and~$t$.
+$0,\dots,n-1$ lie on the face at the lower end, bounded by the cycle $0,1,\dots,n-1,n,0$. So we can put a new vertex $t$ in this face and, without crossing, join it to the vertices $1,\dots,n-1$. Let the edge $\{j,t\}$ have conductance $x_j>0$ for $1\le j<n$, and let the edges of $\Sigma$ have conductance~$1$. The poles are $0$ and~$t$; they are not joined by an edge, and they lie on a common face.
 
-Let $L$ be the Laplacian matrix of $\Sigma$ and $P=\det(L+\mathrm{diag}(x_0,\dots,x_{n-1},0,\dots,0))$. This is a polynomial with nonnegative integer coefficients, of degree at most $1$ in each variable. Write $P=Ax_0+B$. By Kirchhoff, $B/A$ is the effective conductance between $0$ and~$t$.
+Let $L$ be the Laplacian matrix of $\Sigma$ and $P=\det(L+\mathrm{diag}(x_0,\dots,x_{n-1},0,\dots,0))$. This is a polynomial with nonnegative integer coefficients, of degree at most $1$ in each variable. Here $x_0$ is an auxiliary variable. Write $P=Ax_0+B$. By Kirchhoff, $B/A$ is the effective conductance between $0$ and~$t$.
 
 \begin{lemma}\label{lem:lagr}
 The coefficients of $P$ have greatest common divisor~$1$.
@@ -447,26 +447,38 @@ Let $R\subseteq\{0,\dots,n-1\}$ be such that $(v,c)\mapsto(v_i)_{i\in R}$ has th
 The coefficient of $\prod_{i\in R}x_i$ in $P$ is the determinant of $L$ without the rows and columns in~$R$. A vector in the kernel of this matrix modulo $p$, extended by $0$ on~$R$, belongs to $U$, with $v_i=0$ for $i\in R$ and $c_i=0$ for $i<n$, $i\notin R$. So it is zero, and the coefficient is not divisible by~$p$. (The first step is an instance of \emph{zero forcing}; compare~\cite{alfaro}.)
 \end{proof}
 
-\begin{lemma}\label{lem:sieve}
-For all large $n$ there are rational numbers $x_j=u_j/q_j$ with $q_j<u_j<2q_j$, $q_j$ prime and $q_j\le2n^6$ for $1\le j<n$, such that the integers $A'=A\prod q_j$ and $B'=B\prod q_j$ are coprime.
+\begin{lemma}\label{lem:choice}
+There is a constant $K$ such that, for all $n\ge2$, there are integers $m_j$ with $2\le m_j\le n^3+1$ for $1\le j<n$ with the following property. For $x_j=(m_j+1)/m_j$, the numbers $A'=A\prod m_j$ and $B'=B\prod m_j$ are positive integers and $\gcd(A',B')\le(Kn^3)^{n-1}$.
 \end{lemma}
 \begin{proof}
-We choose $x_1,x_2,\dots$ successively and multiply the polynomial by $q_j$ at each step, so that its coefficients remain integers with greatest common divisor~$1$. At the start this is Lemma~\ref{lem:lagr}. Let the current polynomial be $Cx_j+C'$, where $C$ and $C'$ are polynomials in the remaining variables, with coefficients $C_I$ and $C'_I$.
+We choose $x_1,x_2,\dots$ successively and multiply the polynomial by $m_j$ at each step, so that its coefficients remain nonnegative integers. Let the current polynomial be $Cx_j+C'$, where $C$ and $C'$ are polynomials in the remaining variables, with coefficients $C_I$ and $C'_I$, and let $h$ be the greatest common divisor of all these coefficients. At the start $h=1$, by
+Lemma~\ref{lem:lagr}. Put $E=C+C'$. For $x_j=(m+1)/m$ the next polynomial is $(m+1)C+mC'=mE+C$; let $g(m)$ be the greatest common divisor of its coefficients.
 
-The vectors $(C_I)$ and $(C'_I)$ are not proportional. Otherwise $B/A$ would not depend on~$x_j$. Give the other remaining variables positive values. Then $B/A$ is the minimum of the energy over the potentials equal to $1$ at $0$ and to $0$ at~$t$; so its derivative with respect to $x_j$ is $g(j)^2$, where $g$ is the potential that attains the minimum, and $g(j)>0$ because $\Sigma$ is
-connected. Hence some $D=C_IC'_J-C'_IC_J$ is not zero. The coefficients of $P$ are at most $2^{2V}$ and each step multiplies their maximum by at most $6n^6$, so $D$ has $w=O(n^2\log n)$ prime divisors.
+The vectors $(C_I)$ and $(C'_I)$ are not proportional. Otherwise $B/A$ would not depend on~$x_j$. Give the other remaining variables positive values. Then $B/A$ is the minimum of the energy over the potentials equal to $1$ at $0$ and to $0$ at~$t$; so its derivative with respect to $x_j$ is $\varphi(j)^2$, where $\varphi$ is the potential that attains the minimum, and $\varphi(j)>0$ because $\Sigma$ is
+connected. Hence some $D=C_IC'_J-C'_IC_J=C_IE_J-E_IC_J$ is not zero.
 
-Fix $I$ with $C_I\ne0$ and a prime $q\in[n^6,2n^6]$ that does not divide~$C_I$. Let $q<u<2q$. If a prime $p$ divides all the numbers $C_Iu+C'_Iq$, then $p$ divides $Du$ and $Dq$, hence~$D$. Moreover $p\ne q$, since $q\nmid C_Iu$; and $p$ does not divide all the $C_I$, since otherwise it would divide all the~$C'_I$. So $u$ lies in one class modulo~$p$. It remains to find $u$ in an interval of length $q-1$
-outside one given class modulo each of $w$ primes. By the Chinese remainder theorem and a theorem of Vaughan~\cite{vaughan} on Jacobsthal's function, every interval of length $O(w^2(\log2w)^4)=O(n^4\log^6n)$ contains such an integer.
+Let $M=n^3$ and let $m$ run over the $M$ integers of $[2,M+1]$. We claim that
+\begin{equation}\label{eq:content}\prod_mg(m)\quad\text{divides}\quad h^{M-1}\,D\,(M-1)!.\end{equation}
+First, $g(m)$ divides $E_J(mE_I+C_I)-E_I(mE_J+C_J)=D$. Next, if $d$ divides $g(m)$ and $g(m')$, then $d$ divides $(m-m')E_I$ and $m'(mE_I+C_I)-m(m'E_I+C_I)=(m'-m)C_I$ for all~$I$; since $h$ is also the greatest common divisor of the $E_I$ and the $C_I$, $d$ divides $(m-m')h$. Let $p$ be a prime, and let $m_0$ be a value where the exponent $v_p(g(m))$ is largest.
+Then $v_p(g(m_0))\le v_p(D)$ and $v_p(g(m))\le v_p(h)+v_p(m-m_0)$ for $m\ne m_0$. The product of the numbers $|m-m_0|$, $m\ne m_0$, has the form $a!\,b!$ with $a+b=M-1$, so it divides $(M-1)!$. This proves~\eqref{eq:content}.
+
+So some $m$ satisfies $g(m)\le h\,|D|^{1/M}M$. The matrix $L+I$ is positive definite with diagonal entries at most~$5$, so the sum of the coefficients of $P$ is at most $\det(L+I)\le5^{n^2}$, and each step multiplies the largest coefficient by at most $2n^3+3$. Hence $|D|\le5^{2n^2}(2n^3+3)^{2n}$, and $|D|^{1/M}$ is bounded because $M=n^3$. Each step therefore multiplies the greatest common divisor by at most $Kn^3$.
+After the last step, the polynomial is $A'x_0+B'$. The numbers $A'$ and $B'$ are positive, since they are the sums of the weights of the spanning trees of two connected graphs: $\Sigma\cup\{t\}$, and the graph obtained from it by identifying $0$ and~$t$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:liminf}]
-Take $x_j=u_j/q_j$ from Lemma~\ref{lem:sieve}. By Kenyon~\cite{kenyon}, a $u_j\times q_j$ rectangle can be tiled by $O(\log n)$ squares. We replace the edge $\{j,t\}$ by the network of this tiling. We get a planar network with unit conductances, at most $2n^2+O(n\log n)$ edges, both poles on one face, and effective conductance $B'/A'$. By~\cite[4.31]{bsst} (see also~\cite[\S3]{kenyon}) it gives a
-tiling of a rectangle similar to $B'\times A'$ by $k\le2n^2+O(n\log n)$ squares. After scaling, this is a prime tiling of a rectangle $cB'\times cA'$, and $c$ is an integer because $\gcd(A',B')=1$. So $N=c(A'+B')$ has $f(N)\le2k+2\le(4+o(1))n^2$.
+Take $x_j=(m_j+1)/m_j$ from Lemma~\ref{lem:choice} and put $g=\gcd(A',B')$. By $(H_1)$ in Proposition~\ref{prop:H}, an $(m_j+1)\times m_j$ rectangle can be tiled by $O(\log n)$ squares. We replace the edge $\{j,t\}$ by the network of this tiling. We get a planar network with unit conductances, at most $2n^2+O(n\log n)$ edges, both poles on one face, and effective conductance $B'/A'$. By~\cite[4.31]{bsst} (see also~\cite[\S3]{kenyon}) it gives a
+tiling of a rectangle similar to $B'\times A'$ by $k\le2n^2+O(n\log n)$ squares. After scaling, this is a prime tiling of a rectangle $c\frac{B'}g\times c\frac{A'}g$, and $c$ is an integer because $A'/g$ and $B'/g$ are coprime. So $N=c(A'+B')/g$ has $f(N)\le2k+2\le(4+o(1))n^2$.
 
-The number $B'$ is a sum over the spanning trees of $\Sigma\cup\{t\}$ of products of positive integers. Adding the edge $\{1,t\}$ to a spanning tree of $\Sigma$, we get $B'\ge\tau(\Sigma)$. The graph $\Sigma$ contains the $n\times n$ grid as a spanning subgraph, whose number of spanning trees is $e^{(4\mathbf G/\pi+o(1))n^2}$ (see~\cite{lyons}). So
-$\log N\ge(4\mathbf G/\pi+o(1))n^2$, and $f(N)/\log_2N\le\pi\log2/\mathbf G+o(1)$.
+The number $B'$ is a sum over the spanning trees of $\Sigma\cup\{t\}$ of products of positive integers. Adding the edge $\{1,t\}$ to a spanning tree of $\Sigma$, we get $B'\ge\tau(\Sigma)$. The graph $\Sigma$ contains the $n\times n$ grid as a spanning subgraph, whose number of spanning trees is $e^{(4\mathbf G/\pi+o(1))n^2}$ (see~\cite{lyons}). Since $\log g=O(n\log n)$,
+we get $\log N\ge\log(B'/g)\ge(4\mathbf G/\pi+o(1))n^2$, and $f(N)/\log_2N\le\pi\log2/\mathbf G+o(1)$.
 \end{proof}
+
+\begin{remark}
+The Lean proof of Theorem~\ref{thm:liminf} gives explicit error terms: for every $n\ge2$ there is $N\ge2$ with
+\begin{gather*}f(N)\le4n^2+2n\bigl(1.5623\log_2(n^3+1)+6.80033\bigr)+2,\\ \log N\ge\tfrac{4\mathbf G}\pi n^2-(2\operatorname{arsinh}1+\log2)\,n-n\log(2^{19}n^3).\end{gather*}
+The constants $1.5623$ and $6.80033$ are those of the certificate of Theorem~\ref{thm:long}. The Lean proof does not count spanning trees. It compares determinants of positive definite matrices and computes the determinant of the grid with one side grounded.
+\end{remark}
 
 \begin{remark}
 One explicit tiling gives almost the same constant. For $n=20$, $V=600$, poles $0$ and $10$ and no other vertex, the integers $A$ and $B$ are coprime. We get a tiling of a square whose side $N$ has $296$ digits by $2360$ squares. One of them has side $A$, prime to $N=A+B$, so Proposition~\ref{prop:comp} gives $f(N^j)\le2359j+1$ for all~$j$, where $2359/\log_2N=2.39985\ldots$ Among
@@ -474,7 +486,7 @@ the $40\,000$ tilings of the catalogue of Pegg and Guy~\cite{pegg}, the best one
 \end{remark}
 
 \begin{remark}
-The rectangles $B'\times A'$ have coprime sides, and their longer side is at least $e^{(2\mathbf G/\pi-o(1))k}$. So the best constant $C$ in Kenyon's lower bound $C\log_2q$ is at most $\pi\log2/(2\mathbf G)=1.1886\ldots$
+The rectangles $\frac{B'}g\times\frac{A'}g$ have coprime sides, and their longer side is at least $e^{(2\mathbf G/\pi-o(1))k}$. They are tiled by $k$ squares whose sides are rational, but not always integers. Kenyon's lower bound $C\log_2q$ holds for squares of any size~\cite[Theorem~1 and the remark after it]{kenyon}; so the best constant $C$ in this bound is at most $\pi\log2/(2\mathbf G)=1.1886\ldots$
 \end{remark}
 
 \begin{remark}\label{rem:kenyon}
@@ -523,7 +535,6 @@ In the $40\,000$ best tilings that we examined, $m=1$ in Proposition~\ref{prop:n
 \bibitem{szabadosthesis} M. Szabados, \emph{Dissections of triangles and distances of groups}, Master's thesis, Charles University, Prague, 2013, \url{https://dspace.cuni.cz/handle/20.500.11956/55324}.
 \bibitem{szabados} M. Szabados, Distances of group tables and Latin squares via equilateral triangle dissections, \emph{J. Combin. Theory Ser. A} 123 (2014), 1--7.
 \bibitem{trustrum} G. B. Trustrum, Mrs Perkins's quilt, \emph{Proc. Cambridge Philos. Soc.} 61 (1965), 7--11.
-\bibitem{vaughan} R. C. Vaughan, On the order of magnitude of Jacobsthal's function, \emph{Proc. Edinburgh Math. Soc.} 20 (1976--77), 329--331.
 \bibitem{wynn} E. Wynn, Exhaustive generation of `Mrs Perkins's quilt' square dissections for low orders, \emph{Discrete Math.} 334 (2014), 38--47, arXiv:1308.5420.
 \end{thebibliography}
 \end{document}

@@ -1,6 +1,6 @@
 # Mrs Perkins's quilt: f(N) ≤ 3.5024 log₂ N + 9.3
 
-> **Newer results: see [bounds](bounds).** f(N) ≤ 3.1246 log₂ N + 12.48 for all N ≥ 2 (Lean proof), lim inf f(N)/log₂ N ≤ 2.3774…, and
+> **Newer results: see [bounds](bounds).** f(N) ≤ 3.1246 log₂ N + 12.48 for all N ≥ 2 (Lean proof), lim inf f(N)/log₂ N ≤ π ln 2 / G ≈ 2.3774 (Lean proof), and
 > lower bounds. This page describes the earlier bound 3.5024 log₂ N + 9.3, which is still the smaller one for N < 340.
 
 Let **f(N)** be the least number of integer squares, with no common factor, that tile an N×N square

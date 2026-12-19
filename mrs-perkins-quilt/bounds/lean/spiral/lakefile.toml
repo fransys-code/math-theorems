@@ -1,0 +1,20 @@
+name = "PerkinsSpirale"
+version = "0.1.0"
+defaultTargets = ["PerkinsSpirale", "SolutionSpiral"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "PerkinsV4"
+path = "../upper"
+
+[[lean_lib]]
+name = "PerkinsSpirale"
+
+# Énoncés sans preuve : hors de la cible par défaut.
+[[lean_lib]]
+name = "ChallengeSpiral"
+
+[[lean_lib]]
+name = "SolutionSpiral"

@@ -1,0 +1,3 @@
+{"challenge_module": "ChallengeSpiral", "solution_module": "SolutionSpiral",
+ "theorem_names": ["Perkins.Spiral.infinitely_many", "Perkins.Spiral.liminf_le", "Perkins.Spiral.explicit_square"],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]}

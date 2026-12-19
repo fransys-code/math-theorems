@@ -6,7 +6,7 @@
 | Result | Proof |
 |---|---|
 | f(N) ≤ **3.1246** log₂ N + 12.48 for all N ≥ 2 | finite certificate; formalised in Lean 4 (`lean/upper`) |
-| lim inf f(N)/log₂ N ≤ π ln 2 / G = **2.3774…** | written proof; not formalised |
+| lim inf f(N)/log₂ N ≤ π ln 2 / G ≈ **2.3774** | written proof; formalised in Lean 4 (`lean/spiral`) |
 | f(N) ≤ (2.836 + ε) log₂ N for almost all N; O(X^0.789) exceptions up to X for the bound 3 log₂ N + 103 | certificates checked in exact arithmetic; not formalised |
 | f(N) > 2.2749 log₂ N + 1 for all N ≥ 2 | short written proof; not formalised |
 | f(N) > 2.3113 log₂ N + 0.15 for all N ≥ 2 | computer-assisted; not formalised |
@@ -37,7 +37,7 @@ Python 3.9 or later, standard library only. Run the commands from this folder. T
 
 ## Lean
 
-`lean/upper/Challenge.lean` and `lean/lower/Challenge.lean` contain the statements; the definitions are in `PerkinsV4/Defs.lean` and `PerkinsInf/Defs.lean`.
+`lean/upper/Challenge.lean`, `lean/spiral/ChallengeSpiral.lean` and `lean/lower/Challenge.lean` contain the statements; `lean/spiral` uses the project `lean/upper`. The definitions are in `PerkinsV4/Defs.lean` and `PerkinsInf/Defs.lean`.
 With [elan](https://github.com/leanprover/elan):
 
 ```bash
@@ -47,7 +47,7 @@ env LEAN_NUM_THREADS=4 lake build   # about 20 minutes, 8 GB of memory
 ```
 
 Axioms used: `propext`, `Classical.choice`, `Quot.sound`. `lean/upper` was also replayed module by module with `leanchecker` and accepted by `lake comparator`, and an AI auditor compared its
-statements with the article (`lean/upper/FIDELITY.md`). The comments and the README files of the two Lean projects are in French.
+statements with the article (`lean/upper/FIDELITY.md`). The comments and the README files of the three Lean projects are in French. For `lean/spiral`, see its [README](lean/spiral/README.md).
 
 ## Licence
 
