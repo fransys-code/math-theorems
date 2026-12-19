@@ -33,6 +33,8 @@ Python 3.9 or later, standard library only. Run the commands from this folder. T
 
 `almost-all/poids_ld.cpp` computes the weights for the count of exceptions, and `almost-all/verify_ld.py` checks them exactly; the usage is in the header of each file.
 
+[records](records) contains two explicit quilts, of sides 39623 and 39713, with 40 squares each (41 in the catalogue we consulted).
+
 ## Lean
 
 `lean/upper/Challenge.lean` and `lean/lower/Challenge.lean` contain the statements; the definitions are in `PerkinsV4/Defs.lean` and `PerkinsInf/Defs.lean`.
