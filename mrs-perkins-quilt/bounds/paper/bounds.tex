@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\NN}{\mathbb N}\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\adj}{adj}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\cost}{cost}
+
+\title{Mrs Perkins's quilt: explicit logarithmic bounds}
+\author{Fran\c{c}ois Guerlez\\ \small Fransys, France}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f(N)$ be the least number of integer squares, with no common factor, that tile an $N\times N$ square.
+We prove $f(N)>2.2749\log_2N+1$ for all $N\ge2$: a prime tiling by $k$ squares gives a planar multigraph with $k+1$ edges whose number of
+spanning trees is a multiple of $2N^2$. A finer, computer-assisted bound for spanning trees of planar multigraphs gives $f(N)>2.3113\log_2N+0.15$.
+In the other direction, a finite certificate gives $f(N)\le3.1246\log_2N+12.48$ for all $N\ge2$; this bound is formalized in Lean~4. A second certificate
+gives $f(N)\le(2.836+\varepsilon)\log_2N$ for almost all~$N$, for every $\varepsilon>0$. We also prove $\liminf f(N)/\log_2N\le\pi\log2/\mathbf G=2.3774\ldots$, where $\mathbf G$ is Catalan's constant, with tilings obtained from a square lattice rolled up in a spiral. Trustrum's bound of 1965 was $6\log_2N$. We also give a bound $4.102\log_2N+11$ whose
+proof can be checked by hand, and we show that tilings obtained by successive edge-to-edge cuts need at least about $2.8808\log_2N$ squares.
+\end{abstract}
+
+\section{Introduction}
+
+All squares and rectangles have positive integer sides, and tilings use squares with sides parallel to the axes. Let $h(p,q)$ be the least number of squares
+that tile a $p\times q$ rectangle, and let $f(N)$ be the least number of squares that tile the $N\times N$ square when the sides of the squares are required to have
+greatest common divisor~$1$ (such a tiling is called \emph{prime}). The function $f$ is sequence A005670 of~\cite{oeis}; the problem is known as \emph{Mrs Perkins's quilt}.
+
+Conway~\cite{conway} proved that $f(N)\ge\log_2N$ and $f(N)=O(N^{1/3})$, and Trustrum~\cite{trustrum} that $f(N)\le6\log_2(3N-1)-10<6\log_2N$ for $N>2$.
+Fomin~\cite{fomin} bounded the number of spanning trees of a planar multigraph with $k$ edges by $1.8637^k$ and deduced a lower bound of about $1.1133\log_2N$.
+We prove the following.
+
+\begin{theorem}\label{thm:low}
+Let $\theta=1.83928\ldots$ be the real root of $x^3=x^2+x+1$. For all $N\ge2$, $f(N)\ge1+2\log_\theta N>1+2.2749\log_2N$.
+\end{theorem}
+\begin{theorem}[computer-assisted]\label{thm:low2}
+For all $N\ge2$, $f(N)>2.3113\log_2N+0.15$.
+\end{theorem}
+\begin{theorem}\label{thm:short}
+For all $N\ge2$, $f(N)\le\frac{13}2\log_3N+11<4.102\log_2N+11$.
+\end{theorem}
+\begin{theorem}[computer-assisted]\label{thm:long}
+For all $N\ge2$, $f(N)\le3.1246\log_2N+12.48$.
+\end{theorem}
+\begin{theorem}[computer-assisted]\label{thm:dens}
+For every $\varepsilon>0$, the set of $N$ with $f(N)>(2.836+\varepsilon)\log_2N$ has natural density~$0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:liminf}
+$\displaystyle\liminf_{N\to\infty}\frac{f(N)}{\log_2N}\le\frac{\pi\log2}{\mathbf G}=2.3774\ldots$, where $\mathbf G=0.91596\ldots$ is Catalan's constant.
+\end{theorem}
+
+So $2.3113\le\liminf f(N)/\log_2N\le2.3774$ and $\limsup f(N)/\log_2N\le3.1246$; we do not know whether the limit exists. Under a conjecture attributed to Kenyon on planar graphs, the lower limit is $\pi\log2/\mathbf G$ (Remark~\ref{rem:kenyon}).
+
+\paragraph{Earlier work.} The relation between squared rectangles and electrical networks is due to Brooks, Smith, Stone and Tutte~\cite{bsst}. For simple squared squares,
+Duijvestijn~\cite[p.~46]{duijvestijn} uses, without proof or reference, the fact that the complexity of the completed network has the form $2mN^2$ with $m$ an integer. We have not found its use as a lower bound for~$f$. Kenyon~\cite[\S3]{kenyon} counted spanning trees to prove that a $p\times q$ rectangle with coprime sides $p<q$ needs at least $\log_2q$ squares. He also asked for the best constants, and for the supremum of $\tau(G)^{1/m}$ over planar graphs $G$ with $m$ edges~\cite[\S9]{kenyon}. Majchrzak~\cite{majtwo} announces that the best constant $C$ in Kenyon's lower bound $C\log_2q$ is at most $1.2790$; with the construction at the beginning of Section~\ref{sec:spiral}, his rectangles would give $\liminf f(N)/\log_2N\le2.558$. Anderson (A217149 and A393598 in~\cite{oeis}) observed the growth of squared squares and rectangles on numerical data.
+The constant $\theta$ for planar graphs is attributed to Stoimenow~\cite{stoimenow} in~\cite[\S2]{ckp}. A recent preprint of Majchrzak~\cite{majtrees} announces the better bound $1.804994^k$ for planar multigraphs. According to its abstract, it also uses a weighted non-backtracking determinant on the graph and its dual. With Proposition~\ref{prop:net} it would give $2.347\log_2N$.
+We have not checked these two preprints, and we do not use them.
+
+For upper bounds, Kenyon~\cite{kenyon} proved that $q/p+C_1\log_2p$ squares suffice for coprime $p<q$, with a constant he did not compute. According to Szabados~\cite{szabados}, Trustrum's proof examines
+$n\times(n+d)$ rectangles with $d\in\{1,2,4\}$. (We had access only to the first page of~\cite{trustrum}.) Szabados~\cite[Lemma~1]{szabados} proved $h(n,n+3)\le5\log_4n+\frac32$ for $n\ge2$ in work on Latin squares, and his
+thesis~\cite[\S3.5]{szabadosthesis} studies a family of recursive schemes for triangles. The schemes of Sections~\ref{sec:short} and~\ref{sec:long} combine several gaps and several factors.
+
+\section{The lower bound}\label{sec:low}
+
+Write $\tau(G)$ for the number of spanning trees of a multigraph~$G$ ($0$ if $G$ is not connected).
+
+\begin{proposition}\label{prop:net}
+Suppose that the $N\times N$ square has a prime tiling by $k$ squares. Then there are a planar multigraph $G^+$ with $k+1$ edges and an integer $m\ge1$ such that $\tau(G^+)=2mN^2$.
+\end{proposition}
+\begin{proof}
+\emph{Network.} The vertices of $G$ are the connected components of the union of the horizontal sides of the squares (the maximal horizontal segments). Each square gives an edge between the segments that contain its
+lower and upper sides. Let $s$ and $t$ be the top and bottom sides of the large square and $v(x)$ the height of~$x$, so $v(t)=0$, $v(s)=N$, and the square of the edge $xy$ has side $|v(x)-v(y)|$. From every segment other than $t$,
+a square just below it leads to a lower segment; so $G$ is connected. It is planar, with $s$ and $t$ on the outer face. (If four squares meet at a point, their horizontal sides form a single segment, and the vertical sides connect nothing.)
+
+\emph{Kernel.} If $x\ne s,t$, the squares standing on $x$ and those hanging from $x$ both cover $x$ exactly, so their sides have the same sum. At $s$ the sum is $N=v(s)$. Let $L$ be the Laplacian of $G$ without the row and column
+of $t$, and $E_{ss}$ the matrix unit. Then $Lv=Ne_s$ and $(L-E_{ss})v=0$.
+
+\emph{Integrality.} Let $M=L-E_{ss}$ and let $H$ be $G$ with $s$ and $t$ identified. By the matrix-tree theorem, the minor of $M$ without $s$ is $\tau(H)\ge1$. So $M$ has corank~$1$, and being symmetric it satisfies
+$\adj M=m\,vv^{\mathsf T}$ for a rational~$m$; the entry $(s,s)$ gives $\tau(H)=mN^2$, so $m>0$. The greatest common divisor of the integers $v(x)$ divides every side, so it is~$1$, and the products $v(x)v(y)$ also have greatest common divisor~$1$. Since $\adj M$ is an
+integer matrix, $m$ is an integer.
+
+\emph{Completion.} From $Lv=Ne_s$ we get $(\adj L)e_s=\frac{\tau(G)}Nv$, whose entry at $s$ is $\tau(H)=\tau(G)$. Let $G^+$ be $G$ with a new edge~$st$. It is planar and $\tau(G^+)=\tau(G)+\tau(H)=2mN^2$.
+\end{proof}
+
+Already $\tau(H)<2^k$, because a spanning tree is a nonempty set of edges; this gives $f(N)>2\log_2N$ without planarity. Kenyon~\cite[\S3]{kenyon} used the same network and the same count for rectangles; the gain here comes from the factor~$N^2$. The bound $f(N)>2\log_2N$ is formalized in Lean~4 (Section~\ref{sec:verif}).
+
+\begin{lemma}\label{lem:theta}
+Let $\mu(n)$ be the maximum of $\tau$ over planar multigraphs with $n$ edges. Then $\mu(n)\le2\theta^{n-2}$ for $n\ge1$.
+\end{lemma}
+\begin{proof}
+We have $\mu(1),\mu(2),\mu(3)=1,2,3$, and $\mu$ is nondecreasing (add a loop). Let $n\ge4$ and let $G$ be connected with $n$ edges. If all vertices and all faces had degree at least~$4$, there would be at most $n/2$ of each, against Euler's
+formula $V+F=n+2$. So $G$ or its dual, which has the same numbers of edges and of spanning trees, has a face of degree at most~$3$, hence a cycle of length at most~$3$. We use $\tau(G)=\tau(G\setminus e)+\tau(G/e)$, and delete the loops that appear.
+A loop gives $\tau\le\mu(n-1)$; two parallel edges give $\tau\le\mu(n-1)+\mu(n-2)$, since contracting one makes the other a loop; a triangle gives $\tau\le\mu(n-1)+\mu(n-2)+\mu(n-3)$, since contracting one edge makes the other two parallel.
+By induction $\mu(n)\le2(\theta^{n-3}+\theta^{n-4}+\theta^{n-5})=2\theta^{n-2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}]
+$2N^2\le\tau(G^+)\le2\theta^{k-1}$.
+\end{proof}
+
+More generally, if $\tau(G)\le A\beta^n$ for all planar multigraphs with $n$ edges, then $f(N)\ge2\log_\beta N-O(1)$. The grid graphs show that no such $\beta$ is below $e^{2\mathbf G/\pi}=1.7916\ldots$, where $\mathbf G$ is Catalan's constant; so this method cannot give more
+than $2.3774\log_2N$.
+
+\section{A finer bound for spanning trees}\label{sec:beta}
+
+\begin{theorem}[computer-assisted]\label{thm:beta}
+Every planar multigraph with $k$ edges has at most $\beta^k$ spanning trees, where $\beta=e^{K/2}=1.821722\ldots$ and
+\[K=\log\tfrac{36}{13}+2\log\tfrac{169}{153}-2\bigl(\tfrac4{13}\bigr)^4.\]
+\end{theorem}
+
+Theorem~\ref{thm:low2} follows: $2N^2\le\beta^{k+1}$ gives $k\ge2.31132\log_2N+0.1556$. The number $K$ is the value of the local cost below at a vertex of degree $4$ with neighbours of degree~$4$.
+
+\subsection{Reduction}
+Call a plane multigraph \emph{well formed} if it is connected, without loop or bridge, and all its vertices and faces have degree at least~$3$; its dual is then well formed too. We shall prove
+\begin{equation}\label{eq:star}\tau(G)\le e^7k\beta^k\qquad\text{for $G$ well formed with $k$ edges.}\end{equation}
+Let $T(k)$ be the maximum of $\tau$ over planar multigraphs with $k$ edges. A maximal graph with a loop or a bridge gives $T(k)\le T(k-1)$. Two parallel edges $e',e''$ give $\tau(G)=\tau(G\setminus\{e',e''\})+2\tau(G/e'\setminus e'')\le3T(k-2)$, and a vertex of degree~$2$ is the same in the dual.
+Since $\beta^2>3$, \eqref{eq:star} and induction give $T(k)\le e^7(k+1)\beta^k$. Gluing $m$ copies of $G$ at a vertex gives a planar graph with $mk$ edges and $\tau(G)^m$ spanning trees; so $\tau(G)\le(e^7(mk+1))^{1/m}\beta^k$, and $m\to\infty$ proves the theorem.
+
+\subsection{Messages}
+Let $H$ be a multigraph without loops, with Laplacian $L$, let $\varepsilon>0$ and $a_v=d_v+\varepsilon$. Each edge gives two \emph{darts} $e=(u\to v)$ and $\bar e=(v\to u)$. For $x\in[0,1)^{\text{darts}}$ put
+\[S_v(x)=a_v-\sum_{e\text{ into }v}x_e,\qquad T(x)_e=\frac1{S_u(x)+x_{\bar e}}\quad(e=(u\to v)).\]
+At most $d_u-1$ values below $1$ are subtracted from $a_u$ in the denominator, so $T$ maps $[0,1)^{\text{darts}}$ into $(0,\frac1{1+\varepsilon}]$, and $T$ is increasing. Let $B(x)_{e,e'}=x_{e'}$ if the head of $e$ is the tail of $e'$ and $e'\ne\bar e$, and $0$ otherwise.
+
+\begin{lemma}\label{lem:bass}
+If $\hat x=T(\hat x)$, then $S_v(\hat x)>0$ for all $v$, the spectral radius of $B(\hat x)$ is less than~$1$, and
+\[\log\det(L+\varepsilon I)=\sum_v\log S_v(\hat x)-\sum_{\{e,\bar e\}}\log(1-\hat x_e\hat x_{\bar e})+\log\det(I-B(\hat x)).\]
+\end{lemma}
+\begin{proof}
+First, $S_u=1/\hat x_e-\hat x_{\bar e}>0$. For any $x$, write $B=(PQ^{\mathsf T}-J)X$, where $P_{e,v}=1$ if $v$ is the head of $e$, $Q_{e,v}=1$ if $v$ is its tail, $J$ exchanges $e$ and $\bar e$, and $X=\operatorname{diag}(x)$. Then $I-B=(I+JX)-P\,Q^{\mathsf T}X$; the matrix $I+JX$ has $2\times2$ blocks of determinant $1-x_ex_{\bar e}$, and
+$\det(I-UW)=\det(I-WU)$ gives the weighted Ihara--Bass formula $\det(I-B)=\prod(1-x_ex_{\bar e})\det(I-M)$ with
+\[M_{v,w}=\sum_{e=(v\to w)}\frac{x_e}{1-x_ex_{\bar e}}-\delta_{vw}\sum_{e\text{ out of }v}\frac{x_ex_{\bar e}}{1-x_ex_{\bar e}}.\]
+At the fixed point, $\hat x_e/(1-\hat x_e\hat x_{\bar e})=1/S_u$ for $e$ out of $u$, so $I-M=\operatorname{diag}(1/S)(L+\varepsilon I)$, which is the formula. For the spectral radius, put $\varphi_{u\to v}=1-\hat x_{v\to u}>0$ and let $\tilde B_{(u\to v),(v\to w)}=\hat x_{v\to u}$ for $(v\to w)\neq(v\to u)$.
+A direct computation gives $(\tilde B\varphi)_{u\to v}=\varphi_{u\to v}-\varepsilon\hat x_{v\to u}<\varphi_{u\to v}$, so $\tilde B$ has spectral radius less than~$1$, and $B=(J\tilde BJ)^{\mathsf T}$.
+\end{proof}
+
+Hence $-\log\det(I-B(\hat x))=\sum_{j\ge1}\tr B(\hat x)^j/j$, a sum over closed walks without backtracking (also cyclically). Let $\mathcal W$ be a finite set of such walks, primitive and pairwise inequivalent under rotation, and let $R(x)=\sum_{W\in\mathcal W}\prod_{e\in W}x_e$. Each $W$ of length $j$ has $j$ distinct rotations, so
+$\sum_j\tr B^j/j\ge R(x)$. Put
+\[\Phi(x)=\sum_v\log S_v(x)-\sum_{\{e,\bar e\}}\log(1-x_ex_{\bar e})-R(x).\]
+
+\begin{lemma}\label{lem:sub}
+If $x\in[0,1)^{\text{darts}}$ and $x\le T(x)$, then $\log\det(L+\varepsilon I)\le\Phi(x)$.
+\end{lemma}
+\begin{proof}
+The sequence $x_n=T^n(x)$ is nondecreasing and bounded, with a limit $\hat x=T(\hat x)$. If $x_n\le y\le x_{n+1}$, then $y\le T(x_n)\le T(y)$. For $e=(u\to v)$,
+\[\frac{\partial\Phi}{\partial y_e}=-\frac1{S_v(y)}+\frac{y_{\bar e}}{1-y_ey_{\bar e}}-\frac{\partial R}{\partial y_e}\le0,\]
+because the first two terms have sum $\le0$ exactly when $y_{\bar e}\le T(y)_{\bar e}$. So $\Phi(x)\ge\Phi(x_n)$ for all $n$, and $\Phi(x)\ge\Phi(\hat x)\ge\log\det(L+\varepsilon I)$ by Lemma~\ref{lem:bass}.
+\end{proof}
+
+We use $x=T(T(0))$, which satisfies $x\le T(x)$ since $T$ is increasing. Explicitly, for $e=(u\to v)$, $x_e^{-1}=a_u-\sum1/a_w$, where $w$ runs over the neighbours of $u$, with multiplicity, except this occurrence of~$v$.
+
+\subsection{Localization}
+Let $G$ be well formed. We apply Lemma~\ref{lem:sub} to $G$ and to $G^*$, where $\mathcal W$ consists of the boundary walks of the faces of degree $3$ and $4$, in both directions. These walks are allowed: degrees at least $3$ exclude backtracking; a dart has one face on its left, so a walk is primitive and distinct faces give
+distinct walks; and a boundary walk equal to a reversed one would force a vertex of degree~$2$.
+
+Put $c=\frac4{13}$, $s(d)=\frac{9d}{13}$, $\operatorname{cl}(d)=\min(d,12)$ and $\gamma(p,q)=\operatorname{cl}(p)/\operatorname{cl}(q)$. For a vertex $v$ of degree $d$ with neighbours of degrees $d_1,\dots,d_d$, let $x_i$ be the message from $v$ to its $i$-th neighbour and
+\[\cost_\varepsilon(v)=\log s(d)-1+\frac{d+\varepsilon}{s(d)}-2c^d[d\le4]+\sum_{i=1}^d\Bigl(-\frac{x_i}{s(d_i)}-\frac12\log\bigl(1-\gamma(d,d_i)x_i^2\bigr)+2c^3\Bigl(1-\frac{x_i}c\Bigr)_{\!+}\Bigr).\]
+
+\begin{lemma}\label{lem:loc}
+With $n=|V(G)|$ and $n^*=|V(G^*)|$, $\;2\log\tau(G)\le\sum_{v\in V(G)\cup V(G^*)}\cost_\varepsilon(v)-\log(\varepsilon n)-\log(\varepsilon n^*)$.
+\end{lemma}
+\begin{proof}
+The coefficient of $\varepsilon$ in $\det(L+\varepsilon I)$ is $n\tau(G)$ and the others are $\ge0$, so $\tau(G)\le\det(L+\varepsilon I)/(\varepsilon n)$; also $\tau(G^*)=\tau(G)$. We bound the three parts of $\Phi$. (1) $\log S\le\log s+S/s-1$ with $s=s(d_v)$. (2) For $x,y\ge0$, $xy<1$, $\gamma x^2<1$ and $y^2<\gamma$ we have
+$(1-xy)^2\ge(1-\gamma x^2)(1-y^2/\gamma)$, the difference being $(\sqrt\gamma x-y/\sqrt\gamma)^2$; here $x_e\le3/(2d_u+1)$, so $\gamma x_e^2<\frac15$. (3) $\prod_{i\le m}x_i\ge c^m\bigl(1-\sum_i(1-x_i/c)_+\bigr)$. A dart is in at most two walks of $\mathcal W$, each of length at least~$3$, which gives the penalty $2c^3(1-x_e/c)_+$.
+The term $-2c^m$ of a face of degree $m\in\{3,4\}$ is assigned to the corresponding vertex of the dual. The terms of a dart are assigned to its tail.
+\end{proof}
+
+\subsection{Discharging}
+Let $t(p,q)=-t(q,p)$ be given, in units of $10^{-4}$, by Table~\ref{tab:t}, and $\lambda=0.3769$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{r|rrrrrrrrr}
+$p\backslash q$&4&5&6&7&8&9&10&11&12\\\hline
+3&181&363&541&706&854&984&1102&1204&1297\\
+4&&164&371&557&722&866&994&1107&1208\\
+5&&&266&466&641&795&930&1049&1155\\
+6&&&&406&587&747&886&1009&1119\\
+7&&&&&549&713&855&981&1093\\
+8&&&&&&687&831&960&1074\\
+9&&&&&&&813&944&1059\\
+10&&&&&&&&931&1047\\
+11&&&&&&&&&1037
+\end{tabular}
+\caption{The transfers $10^4\,t(p,q)$ for $p<q$; class $12$ contains all degrees $\ge12$.}\label{tab:t}
+\end{table}
+
+\begin{lemma}[computer-assisted]\label{lem:local}
+For a vertex $v$ of degree $d\ge3$ with neighbours of degrees $d_i\ge3$, $\;\cost_0(v)-\sum_it(\operatorname{cl}(d),\operatorname{cl}(d_i))\le K+\lambda(d-4)$.
+\end{lemma}
+\begin{proof}
+If $d=4$ and all $d_i=4$, then $x_i=c$ and there is equality. Let $3\le d\le14$ otherwise. The left side depends on the multiset of classes of the neighbours and, for class $12$, on numbers $1/d_i\in(0,\frac1{12}]$. Each term is monotone in $x_i$, which lies in an explicit interval with rational ends; we replace $-x_i/s(d_i)$ by $0$ for class~$12$.
+This leaves $1\,961\,189$ inequalities, which we checked by computer; the least margin is $0.00128$, for $d=10$ and ten neighbours of degree~$5$. For $d\ge15$ we use $\frac1d\le x_i\le\frac3{2d+1}$ and $\gamma(d,d_i)\le12/q$ with $q=\operatorname{cl}(d_i)$. The difference of the two sides is then at least
+\[F_q(d)=K+\lambda(d-4)-\log s(d)-\tfrac49-d\bigl(t(q,12)+2c^3\bigr)+\tfrac{13}{9q}[q<12]+2c^2-\frac{d\,q'}{2(1-q')}\]
+for some $q$, where $q'=\frac{12}q\bigl(\frac3{2d+1}\bigr)^2$. Here $F_q(15)>0$ for all $q$ (the least value is $0.1202$, for $q=3$), and $F_q$ increases for $d\ge15$ since $\lambda-t(q,12)-2c^3>0.188>\frac1{15}$ and $dq'/(1-q')$ decreases.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:star}]
+For $0<\varepsilon\le1$ each $x_i$ moves by at most $\varepsilon/4$ when $\varepsilon$ is introduced, and the terms of the sum are Lipschitz in $x_i$, with constants of sum less than~$3$; so $\cost_\varepsilon(v)\le\cost_0(v)+\varepsilon(1+d)$. In the sum over $V(G)\cup V(G^*)$ the transfers cancel, the number of terms is $k+2$ and $\sum(d-4)=4k-4(k+2)=-8$. With $\varepsilon=1/k$, and $k\ge6$ for a well formed graph,
+Lemmas~\ref{lem:loc} and~\ref{lem:local} give $2\log\tau(G)\le K(k+2)-8\lambda+\frac{5k+2}k+2\log k\le Kk+14+2\log k$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:short}}\label{sec:short}
+
+Put $L(x)=\frac{13}{4}\log_3x$. Then
+\begin{equation}\label{eq:L}
+  L(9x)=L(x)+\tfrac{13}{2},\qquad L(2x)\ge L(x)+2,
+\end{equation}
+the second because $3^8=6561<8192=2^{13}$.
+
+\begin{proposition}\label{prop:H}
+For every $N\ge1$:
+\begin{align*}
+ (H_1)\quad& h(N,N+1)\le L(N)+\tfrac{13}{2}, &
+ (H_2)\quad& h(N,N+2)\le L(N)+\tfrac{11}{2},\\
+ (H_4)\quad& h(N,N+4)\le L(N)+5, &
+ (H_4')\quad& h(N,N+4)\le L(N)+\tfrac72
+\end{align*}
+where $(H_4')$ is claimed only if $N$ is even or $N\equiv2,3,6,8\pmod 9$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:short} from Proposition~\ref{prop:H}]
+For $N=2$ we have $f(2)=4<11$. Let $N\ge3$ and let, as in Lemma~1 of Trustrum~\cite{trustrum}, $i=1$ if $N$ is
+odd, $i=2$ if $4\mid N$, and $i=4$ if $N\equiv2\pmod4$. Put $a=(N-i)/2\ge1$. Then $\gcd(a,a+i)=1$, since it divides~$i$ and
+$a$ is odd when $i$ is even. Cut the $N\times N$ square into two squares of sides $a$ and $a+i$, which make
+the tiling prime, and two $a\times(a+i)$ rectangles. As $N>2a$, \eqref{eq:L} gives $L(a)\le L(N)-2$, so
+\[
+  f(N)\le2+2h(a,a+i)\le2+2\bigl(L(N)-2+\tfrac{13}{2}\bigr)=2L(N)+11.\qedhere
+\]
+\end{proof}
+
+\subsection{Twelve tiles}
+
+Each picture of Figure~\ref{fig:tiles} tiles a $W\times(W+j)$ rectangle, for all real $n,j>0$, by squares and one
+hole. The hole is $n\times(n+2j)$ for $A_1,A_2,B$ and $n\times(n+3j)$ for the others. Squares without a label have side
+$j/2$ in $B$, $D_5$, $D_{11}$, side $j$ in $D_8$, and side $j/4$ in $E_9$, $E_{23}$.
+
+\begin{figure}[htp]
+\input{tiles}
+\caption{The twelve tiles, drawn for $n=3$, $j=2$. The label of a square is its side.
+The width is $W$ and the height $W+j$. In $E_9$ and $E_{23}$ there are three small squares of side $j/4$.}\label{fig:tiles}
+\end{figure}
+
+To check that these are tilings, write all coordinates in the form $un+vj$ by adding lengths along the sides
+of the pieces. In all twelve pictures $u,v\ge0$; the distances from each piece to the four sides of the
+$W\times(W+j)$ rectangle also have this form, and any two pieces are separated, in at least one of the two
+directions, by a distance of this form. Hence for all $n,j>0$ the pieces lie in the rectangle and have disjoint
+interiors. (Their relative position may change: see $C_2$ at $n=j$.) Since their areas add up to $W(W+j)$,
+they fill it. For $A_1$ this last identity is
+\[
+ 2(n+j)^2+n^2+n(n+2j)=(2n+j)(2n+2j),
+\]
+and the other eleven are checked in the same way.
+The numbers of squares are $3$ for $A_1,A_2$; $4$ for $B$; $5$ for the $C$'s; $6$ for the $D$'s; $8$ for the~$E$'s.
+For $j=3$, the tiles $A_1$ and $A_2$ (up to symmetry) are two of the four dissections of~\cite[Figure~1]{szabados}.
+
+\subsection{The induction}
+
+\begin{proof}[Proof of Proposition~\ref{prop:H}]
+We prove the four statements together by strong induction on $N$. We use $h(dp,dq)\le h(p,q)$, and that by \eqref{eq:L}
+$L(N)$ exceeds $L(m)$ by at least $2$, $\frac{13}2$ or $\frac{17}2$ when $N\ge2m$, $9m$ or $18m$ respectively.
+Table~\ref{tab:ind} gives, for each $N$, the tile to use; here $j$ is the gap of the statement to be proved, and congruences are modulo~$9$.
+
+\begin{table}[htp]\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lllll}
+\toprule
+Statement & $N$ & Tile & Recurse on & Bound minus $L(N)$\\
+\midrule
+$H_1$ & odd; even & $A_1$, $n=\frac{N-1}2$; \ $A_2$, $n=\frac{N-2}2$ & $(H_2)$ at $n$ & $3+\frac{11}2-2=\frac{13}2$\\
+$H_2$ & even & halve & $(H_1)$ at $N/2$ & $\frac{13}2-2=\frac92$\\
+$H_2$ & odd, $\equiv4,6,1,3$ & $C_2,C_3,C_5,C_6$; \ $N-3n=4,6,10,12$ & $(H_2)$ at $n/3$ & $5+\frac{11}2-\frac{13}2=4$\\
+$H_2$ & odd, $\equiv5,8,2$ & $D_5,D_8,D_{11}$; \ $N-3n=5,8,11$ & $(H_2)$ at $n/3$ & $6+\frac{11}2-\frac{13}2=5$\\
+$H_2$ & odd, $\equiv0,7$ & $B$, $n=\frac{N-3}2\equiv3,2$ & $(H_4')$ at $n$ & $4+\frac72-2=\frac{11}2$\\
+$H_4,H_4'$ & even & halve & $(H_2)$ at $N/2$ & $\frac{11}2-2=\frac72$\\
+$H_4,H_4'$ & odd, $\equiv8,3,2,6$ & $C_2,C_3,C_5,C_6$; \ $N-3n=8,12,20,24$ & $(H_4)$ at $n/3$ & $5+5-\frac{13}2=\frac72$\\
+$H_4$ & odd, $\equiv1,7,4$ & $D_5,D_8,D_{11}$; \ $N-3n=10,16,22$ & $(H_4)$ at $n/3$ & $6+5-\frac{13}2=\frac92$\\
+$H_4$ & odd, $\equiv0,5$ & $E_9,E_{23}$; \ $N-3n=9,23$ & $(H_2)$ at $n/6$ & $8+\frac{11}2-\frac{17}2=5$\\
+\bottomrule
+\end{tabular}
+\caption{The induction. For each statement the cases exhaust all residues.}\label{tab:ind}
+\end{table}
+
+\emph{Divisibility.} For the $C$'s and $D$'s, $N-3n\equiv N\pmod 9$, so $3\mid n$ and the hole $n\times(n+3j)$ is three times a
+rectangle $\frac n3\times(\frac n3+j)$. For the $E$'s we have $j=4$, and $N$ and $N-3n$ are both odd, so they are congruent modulo
+$18$ and $6\mid n$; the hole $n\times(n+12)$ is six times $\frac n6\times(\frac n6+2)$. All coordinates are integers, since $j/2$ occurs only
+for $j\in\{2,4\}$ and $j/4$ only for $j=4$.
+
+\emph{Size.} $N\ge2n$ for $A_1,A_2,B$; $N\ge3n=9\cdot\frac n3$ for the $C$'s and $D$'s; $N\ge3n=18\cdot\frac n6$ for the $E$'s. Also $n/3$, $n/6$ and $n$
+are smaller than $N$. This justifies the last column.
+
+\emph{Base cases.} The tiles need $n\ge1$. For $(H_1)$ this fails only for $N\le2$. For $B$ we have $N\ge7$, so $n\ge2$. For the other tiles
+$n\le0$ means $N\le c$, where $c=N-3n\le24$ is the constant in the table, and $N$ is odd with $N\equiv c\pmod9$. This leaves fifteen
+cases. In each the greedy (Euclidean) tiling suffices; we list $N$ with its number of squares as a subscript.
+\begin{itemize}\itemsep0pt
+\item $h(N,N+1)$: $1_2,\ 2_3$.
+\item $h(N,N+2)$: $1_3,\ 3_4,\ 5_5,\ 11_8$.
+\item $h(N,N+4)$: $1_5,\ 3_5,\ 5_6,\ 7_6,\ 9_7,\ 11_7,\ 13_8,\ 15_8,\ 23_{10}$.
+\end{itemize}
+As $L(1)=0$, $L(3)=\frac{13}4$ and $L(9)=\frac{13}2$, the required bounds hold, with equality in $(H_4)$ for $N=1$. Among these,
+$(H_4')$ is needed only for $N=3,11,15$.
+\end{proof}
+
+
+\section{Certificates, and the constant \texorpdfstring{$3.1246$}{3.1246}}\label{sec:long}
+
+\subsection{Certificates}
+Let $J=\{1,2,3,4\}$ (the gaps). A \emph{class} is a triple $\ell=(j,m,r)$ with $j\in J$ and $0\le r<m$; it stands for the rectangles $N\times(N+j)$ with $N\equiv r\pmod m$. We fix a finite set of classes such that, for every $j\in J$, the classes with gap~$j$ form a partition
+of~$\ZZ$; the moduli may differ. To each class $\ell$ we attach a number $\Phi(\ell)$ and a \emph{move}, of one of two kinds.
+\begin{itemize}
+\item \emph{Division} by $e>1$, where $e$ divides $j$, $m$ and $r$. Put $k=0$, $a=1$ and $\lambda=e$.
+\item \emph{A tile}: a tiling of $N\times(N+j)$ by $k$ squares and a hole $n\times(n+i)$, valid for all large $n$, with $i$ fixed and all coordinates affine in~$n$, where $N=an+b$, $a>1$, $b\ge0$, together with $e\ge1$, such that for every $N\equiv r\pmod m$ all coordinates are
+integers, $e$ divides $n$ and $i$, and $i/e\in J$. Put $\lambda=ae$.
+\end{itemize}
+After division by $e$ there remains a rectangle $n'\times(n'+j')$, and $n'$ runs over a residue class $x\bmod d$ when $N$ runs over $r\bmod m$. The \emph{successors} of $\ell$ are all the classes of gap $j'$ that meet $x\bmod d$.
+
+\begin{lemma}\label{lem:cert}
+Suppose that $k+\Phi(\ell')-\Phi(\ell)\le c\log_2\lambda$ for every class $\ell$ and every successor $\ell'$ of~$\ell$. Let $N_0$ be such that for $N\ge N_0$ every tile used is a valid tiling with $n\ge1$, and let $C$ be such that
+\begin{equation}\label{eq:pot}h(N,N+j)\le c\log_2N+\Phi(\ell)+C\end{equation}
+for all $N<N_0$ and $j\in J$, where $\ell$ is the class of gap $j$ that contains~$N$. Then \eqref{eq:pot} holds for all $N\ge1$ and $j\in J$.
+\end{lemma}
+\begin{proof}
+Let $N\ge N_0$ and let $n'\times(n'+j')$ be the remaining rectangle, in the class $\ell'$, a successor of~$\ell$. Then $1\le n'<N$ and $N\ge\lambda n'$, so by induction
+$h(N,N+j)\le k+c\log_2n'+\Phi(\ell')+C\le k+\Phi(\ell')-c\log_2\lambda+c\log_2N+C\le c\log_2N+\Phi(\ell)+C$.
+\end{proof}
+
+If $h(n,n+j)\le c\log_2n+C'$ for $j=1$, and for $j\in\{2,4\}$ and $n$ odd, then the cut of Section~\ref{sec:short} gives, for $N\ge3$,
+\begin{equation}\label{eq:cut}f(N)\le2+2h(n,n+j)\le2c\log_2N+2+2C'-2c,\qquad n=\tfrac{N-j}2\le\tfrac N2,\end{equation}
+where $j=1$ if $N$ is odd, $j=2$ if $4\mid N$ and $j=4$ if $N\equiv2\pmod4$ (and $N\ge6$); the sides $n$ and $n+j$ are coprime. Also $f(2)=4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:long}]
+The certificate has $92\,697$ classes, whose moduli divide $2^{10}3^7$, and uses $3728$ tiles with at most $15$ squares. It satisfies the hypotheses of Lemma~\ref{lem:cert} with $c=1.5623$ and $\max\Phi+C\le6.80033$, and \eqref{eq:cut} gives $12.4761$ for the constant. The inequalities, the geometry
+of the tiles, the integrality conditions and the partitions are checked in exact arithmetic; for $N<N_0<5000$ the bound \eqref{eq:pot} is checked on explicit tilings.
+\end{proof}
+
+The classes are refined only where this lowers~$c$. With a single modulus the same method needs more classes: $Q=82944=2^{10}3^4$, with $331\,776$ classes, gives $3.144\log_2N+11.30$. In the other direction, $1380$ classes suffice for $3.30\log_2N+16.36$.
+
+\subsection{Verification}\label{sec:verif}
+The certificate of Theorem~\ref{thm:long} is accepted by two programs that use different methods for the geometry, the partition and the logarithms. As a further test, a third program followed the certificate and built the tilings for $3\le N<1500$ and for $1000$ random $N$ up to $10^{61}$; it checked directly that they
+are prime tilings and satisfy the bound. The inequalities of Lemma~\ref{lem:local} were checked by two programs written separately.
+
+The following statements are formalized in Lean~4 with Mathlib, without \texttt{native\_decide}; the proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: $f(N)>2\log_2N$ for $N\ge2$; Theorem~\ref{thm:long}, with the constant $12.47606$ and the full certificate; and the bounds $3.30\log_2N+16.36$ and $3.5024\log_2N+9.3$, with smaller certificates. The other results are not formalized. In Lean the squares have integer corners. This is no restriction: the left side of a square lies on the left side of the rectangle or touches the right side of another square, so by induction its abscissa is a sum of sides; the same holds for ordinates.
+
+The certificates, the programs and the Lean projects are available at \url{https://github.com/fransys-code/math-theorems/tree/main/mrs-perkins-quilt/bounds}.
+
+\section{Almost all integers}\label{sec:dens}
+
+The strategy of a certificate meets its worst case only for rare~$N$. To exploit this we use a single modulus $Q$, so that a \emph{state} is a pair $s=(j,r)$ with $j\in J$ and $r\in\ZZ/Q$, with one move for each state. We require moreover the \emph{digit condition}: if $N=r+Qt$, then $n'=n'_0+\sigma t$ with $\sigma\mid Q$.
+Then $\lambda=Q/\sigma$ is an integer. Writing $t=\tau+\lambda u$ with $0\le\tau<\lambda$ we get $n'=(n'_0+\sigma\tau)+Qu$. So the next state depends only on $s$ and $\tau$; we write it $s\tau$. The next value of $t$ is $u+O(1)$, where the integer $O(1)$ depends only on $s$ and~$\tau$.
+
+\begin{theorem}\label{thm:avg}
+Fix one move for each state, with the digit condition, and let $\Phi$ be a function on the states, with
+\begin{equation}\label{eq:avg}k+\frac1\lambda\sum_{0\le\tau<\lambda}\Phi(s\tau)-\Phi(s)\le c\log_2\lambda\qquad\text{for every state }s.\end{equation}
+Then for every $\varepsilon>0$ there is $\delta>0$ such that $f(N)\le(2c+\varepsilon)\log_2N$ for all but $O(Z^{1-\delta})$ integers $N\le Z$.
+\end{theorem}
+\begin{proof}
+Let $X$ be large, $\eta\in(0,1)$ and $Y=X^\eta$. Let $N\in[X,2X)$, and let $n_0=(N-j_0)/2$ be as in \eqref{eq:cut}, with initial state $s_0$. Apply the moves successively, with factors $\lambda_0,\lambda_1,\dots$ and costs $k_0,k_1,\dots$, and stop as soon as $\Pi=\prod\lambda_i\ge X/Y$. This rule depends only on the digits $\tau_0,\tau_1,\dots$. All $\lambda_i$
+are at least~$2$, so there are at most $\log_2X+1$ moves, and the sizes $n_i$ stay between a constant times $Y$ and~$2X$; so the moves are valid when $X$ is large. The last size $n_*$ is at most~$2Y$.
+
+\emph{The digits are independent.} By induction, the $t$ that produce given digits $\tau_0,\dots,\tau_{u-1}$ form an arithmetic progression of difference $\lambda_0\cdots\lambda_{u-1}$. So there is a Markov chain on the states, in which each $\tau$ is uniform given the past, such that a stopped sequence of digits has probability $1/\Pi$. Fix $s_0$. When $N$ runs over the integers of
+$[X,2X)$ with initial state $s_0$, $t$ runs over an interval of length $\ell\gg X$. The actual frequency of a stopped sequence differs from $1/\Pi$ by at most $1/\ell$, and there are $O(X/Y)$ stopped sequences. So the actual distribution is at distance $O(1/Y)$ from that of the chain, in total variation.
+
+\emph{Concentration.} For the chain, $\sum_{i<u}(k_i-c\log_2\lambda_i)+\Phi(s_u)$ is a supermartingale by \eqref{eq:avg}, with bounded increments. By the Azuma--Hoeffding inequality it exceeds its initial value by $\varepsilon'\log_2X$ at the stopping time with probability $O(X^{-\delta'})$, for some $\delta'=\delta'(\varepsilon')>0$.
+
+\emph{Conclusion.} Outside a set of $O(X/Y+X^{1-\delta'})$ integers, the moves cost at most $c\log_2(n_0/n_*)+\varepsilon'\log_2X+O(1)$, because $\lambda_i\le n_i/n_{i+1}$. The remaining rectangle costs $O(\log Y)=O(\eta\log X)$, by continuing with the same strategy. So $f(N)\le2+2h(n_0,n_0+j_0)\le(2c+2\varepsilon'+O(\eta))\log_2X+O(1)$. Choose $\varepsilon'$ and $\eta$ small and sum over dyadic intervals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dens}]
+For $Q=82944$ there is a certificate with $331\,776$ states and $2049$ tiles with at most $15$ squares that satisfies the digit condition and \eqref{eq:avg} with $c=1.418$. It is checked in exact arithmetic.
+\end{proof}
+
+This argument does not show that the exceptional set is finite. Its size can be bounded more precisely by exponential moments.
+
+\begin{theorem}[computer-assisted]\label{thm:ld}
+Let $(\theta,P)$ be one of $(2,2.859)$, $(4,5.789)$, $(6,8.850)$, and let $c_0>0$. Then
+\[\#\{N\in[X,2X):f(N)>2c_0\log_2N+103\}=O\bigl(X^{1+P-\theta c_0}\bigr).\]
+In particular $f(N)\le3\log_2N+103$ for all but $O(X^{0.789})$ integers $N\le X$, and $f(N)\le2.9\log_2N+103$ for all but $O(X^{0.959})$.
+\end{theorem}
+\begin{proof}
+We use the moves of the previous certificate. For each $(\theta,P)$ there are positive weights $w(s)$ with
+\[\lambda^{-1-P}\,2^{\theta k}\sum_{0\le\tau<\lambda}w(s\tau)\le w(s)\qquad\text{for every state }s;\]
+this is checked in exact arithmetic. Stop as before when $\Pi\ge X/Y$, now with a fixed $Y=228\,151\,296$, which is large enough for all moves to be valid up to the stopping time. Let $\kappa$ be the total cost of the moves and $\lambda_{\max}=9216$. For the chain, $2^{\theta\sum_{i<u}k_i}\,(\lambda_0\cdots\lambda_{u-1})^{-P}\,w(s_u)$ is a supermartingale; since
+$\Pi\le\lambda_{\max}X/Y$, Markov's inequality gives $\kappa\ge c_0\log_2X$ with probability $O(X^{P-\theta c_0})$. A stopped sequence corresponds to an arithmetic progression of difference $\Pi\le\lambda_{\max}X/Y$, hence to at most $(\ell+\lambda_{\max}X/Y)/\Pi$ values of $t$ in an interval of length~$\ell$. So the number of $N$ with
+$\kappa\ge c_0\log_2X$ is $O(X^{1+P-\theta c_0})$. For the other $N$, the remaining rectangle has sides at most $Y$ and $Y+4$, and costs at most $1.5623\log_2Y+6.81<50.2$ by the certificate of Section~\ref{sec:long} (which has a move for every class), so $f(N)\le2+2c_0\log_2X+100.4$.
+\end{proof}
+
+\section{Tilings by successive cuts}\label{sec:guillotine}
+
+A tiling is a \emph{guillotine} tiling if it is obtained by cutting the rectangle in two along a full segment, and then each part in the same way. Let $F_1=F_2=1,F_3=2,\dots$ be the Fibonacci numbers and $\phi$ the golden ratio.
+
+\begin{theorem}\label{thm:guillotine}
+A prime guillotine tiling of the $N\times N$ square by $k$ squares satisfies $N^2\le F_{k+1}$. So $k\ge2\log_\phi N-O(1)$, where $2/\log_2\phi=2.8808\ldots$ If $N=F_n$ with $n\ge4$, the least number of squares in such a tiling is $2n-2$.
+\end{theorem}
+\begin{lemma}\label{lem:sp}
+Let $G$ be a series-parallel network with $k$ edges and poles $s,t$. Let $T=\tau(G)$ and $T'=\tau(G/\{s=t\})$. Then $T,T'\le F_{k+1}$ and $T+T'\le F_{k+2}$.
+\end{lemma}
+\begin{proof}
+For one edge, $(T,T')=(1,1)$. Let $G$ be made of two networks with $k_1,k_2$ edges and pairs $(x_1,y_1)$, $(x_2,y_2)$. In series, $(T,T')=(x_1x_2,\;y_1x_2+x_1y_2)$; in parallel, $(T,T')=(x_1y_2+y_1x_2,\;y_1y_2)$, which is the series case with the two entries of each pair exchanged. So it suffices to treat the series case. By induction $x_1x_2\le F_{k_1+1}F_{k_2+1}\le F_{k+1}$. Next, $T+T'=(x_1+y_1)x_2+x_1y_2$, where
+$x_2$ has the larger coefficient; since $x_2\le F_{k_2+1}$ and $x_2+y_2\le F_{k_2+2}$, it is at most $F_{k_1+2}F_{k_2+1}+F_{k_1+1}F_{k_2}=F_{k+2}$. Finally $T'$ is bilinear, hence largest at vertices of the polygons $\{x,y\le F_{k_i+1},\ x+y\le F_{k_i+2}\}$, and its largest value there is $F_{k_1+1}F_{k_2+1}+F_{k_1}F_{k_2}=F_{k+1}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:guillotine}]
+A horizontal cut puts two networks in series and a vertical cut puts them in parallel. This gives a series-parallel network with one edge for each square, whose inner vertices are the horizontal cuts. The squares on each side of a cut cover it exactly, so the proof of Proposition~\ref{prop:net} applies and gives $T'=mN^2$ with $m\ge1$. Now use Lemma~\ref{lem:sp}.
+
+For $N=F_n$, the identity $F_{2n-2}=F_n^2-F_{n-2}^2<F_n^2$ excludes $k\le2n-3$. For the construction, take squares of sides $F_{n-2}$ and $F_{n-1}$ and two rectangles $F_{n-2}\times F_{n-1}$, each tiled by $n-2$ squares with the Euclidean algorithm.
+\end{proof}
+
+For reduced resistances, the bound $F_{k+1}$ is known~\cite{khan}. By computation, for every $N\le12000$ there is a guillotine tiling with at most three squares more than the bound of Theorem~\ref{thm:guillotine} allows. We do not know whether $2\log_\phi N+O(1)$ squares always suffice. General tilings can be better: $f(13)=11$, while guillotine tilings need $12$ squares.
+
+\section{Composition}\label{sec:comp}
+
+\begin{proposition}\label{prop:comp}
+Let $A$ and $B$ be prime tilings of squares of sides $N_A$ and $N_B$ by $k_A$ and $k_B$ squares. If $A$ has a square whose side $s$ is prime to $N_B$, then $f(N_AN_B)\le k_A+k_B-1$.
+\end{proposition}
+\begin{proof}
+Scale $A$ by $N_B$ and replace the square of side $sN_B$ by $B$ scaled by~$s$. Let $e$ be the greatest common divisor of the other sides of~$A$; then $\gcd(e,s)=1$. The sides of the new tiling have greatest common divisor $\gcd(eN_B,s)=\gcd(N_B,s)=1$.
+\end{proof}
+
+\section{Infinitely many good squares}\label{sec:spiral}
+
+In this section we prove Theorem~\ref{thm:liminf}. If a rectangle $a\times b$ has a prime tiling by $k$ squares, then $f(a+b)\le2k+2$: put squares of sides $a$ and $b$ on the diagonal, and two copies of the rectangle in the other corners.
+
+\paragraph{The network.} Let $n\ge2$ and $V=n^2$. Let $\Sigma$ be the graph with vertices $0,\dots,V-1$ and edges $\{i,i+1\}$ for $0\le i<V-1$ and $\{i,i+n\}$ for $0\le i<V-n$: a square lattice rolled up in a spiral. Draw it on a cylinder, with $i$ at angle $2\pi i/n$ and height $i/n$. The vertices
+$0,\dots,n-1$ lie on the face at the lower end, bounded by the cycle $0,1,\dots,n-1,n,0$. So we can put a new vertex $t$ in this face and, without crossing, join it to these vertices. For $1\le j<n$ let the edge $\{j,t\}$ have conductance $x_j>0$; the other edges have conductance~$1$. The poles are $0$ and~$t$.
+
+Let $L$ be the Laplacian matrix of $\Sigma$ and $P=\det(L+\mathrm{diag}(x_0,\dots,x_{n-1},0,\dots,0))$. This is a polynomial with nonnegative integer coefficients, of degree at most $1$ in each variable. Write $P=Ax_0+B$. By Kirchhoff, $B/A$ is the effective conductance between $0$ and~$t$.
+
+\begin{lemma}\label{lem:lagr}
+The coefficients of $P$ have greatest common divisor~$1$.
+\end{lemma}
+\begin{proof}
+Let $p$ be a prime, and let $U$ be the space of vectors $v\in\mathbb F_p^V$ with $(Lv)_i=0$ for all $i\ge n$. Put $c_i=(Lv)_i$ for $i<n$ and consider the map $U\to\mathbb F_p^n\times\mathbb F_p^n$, $v\mapsto(v_i,c_i)_{i<n}$. It is injective: if all $v_i$ and $c_i$ with $i<n$ are zero, then the equation $(Lv)_i=0$, for
+$i=0,1,\dots,V-n-1$ successively, gives $v_{i+n}=0$. Let $W$ be its image; $\dim W=\dim U\ge n$. Since $L$ is symmetric, $\sum_{i<n}(c_iv'_i-c'_iv_i)=0$ for all $(v,c),(v',c')\in W$.
+
+Let $R\subseteq\{0,\dots,n-1\}$ be such that $(v,c)\mapsto(v_i)_{i\in R}$ has the same kernel on $W$ as $(v,c)\mapsto v$, and is onto $\mathbb F_p^R$. Let $(v,c)\in W$ with $v_i=0$ for $i\in R$ and $c_i=0$ for $i\notin R$. Then $v_i=0$ for all $i<n$, hence $\sum_{i\in R}c_iv'_i=0$ for all $(v',c')\in W$, and so $c=0$.
+
+The coefficient of $\prod_{i\in R}x_i$ in $P$ is the determinant of $L$ without the rows and columns in~$R$. A vector in the kernel of this matrix modulo $p$, extended by $0$ on~$R$, belongs to $U$, with $v_i=0$ for $i\in R$ and $c_i=0$ for $i<n$, $i\notin R$. So it is zero, and the coefficient is not divisible by~$p$. (The first step is an instance of \emph{zero forcing}; compare~\cite{alfaro}.)
+\end{proof}
+
+\begin{lemma}\label{lem:sieve}
+For all large $n$ there are rational numbers $x_j=u_j/q_j$ with $q_j<u_j<2q_j$, $q_j$ prime and $q_j\le2n^6$ for $1\le j<n$, such that the integers $A'=A\prod q_j$ and $B'=B\prod q_j$ are coprime.
+\end{lemma}
+\begin{proof}
+We choose $x_1,x_2,\dots$ successively and multiply the polynomial by $q_j$ at each step, so that its coefficients remain integers with greatest common divisor~$1$. At the start this is Lemma~\ref{lem:lagr}. Let the current polynomial be $Cx_j+C'$, where $C$ and $C'$ are polynomials in the remaining variables, with coefficients $C_I$ and $C'_I$.
+
+The vectors $(C_I)$ and $(C'_I)$ are not proportional. Otherwise $B/A$ would not depend on~$x_j$. Give the other remaining variables positive values. Then $B/A$ is the minimum of the energy over the potentials equal to $1$ at $0$ and to $0$ at~$t$; so its derivative with respect to $x_j$ is $g(j)^2$, where $g$ is the potential that attains the minimum, and $g(j)>0$ because $\Sigma$ is
+connected. Hence some $D=C_IC'_J-C'_IC_J$ is not zero. The coefficients of $P$ are at most $2^{2V}$ and each step multiplies their maximum by at most $6n^6$, so $D$ has $w=O(n^2\log n)$ prime divisors.
+
+Fix $I$ with $C_I\ne0$ and a prime $q\in[n^6,2n^6]$ that does not divide~$C_I$. Let $q<u<2q$. If a prime $p$ divides all the numbers $C_Iu+C'_Iq$, then $p$ divides $Du$ and $Dq$, hence~$D$. Moreover $p\ne q$, since $q\nmid C_Iu$; and $p$ does not divide all the $C_I$, since otherwise it would divide all the~$C'_I$. So $u$ lies in one class modulo~$p$. It remains to find $u$ in an interval of length $q-1$
+outside one given class modulo each of $w$ primes. By the Chinese remainder theorem and a theorem of Vaughan~\cite{vaughan} on Jacobsthal's function, every interval of length $O(w^2(\log2w)^4)=O(n^4\log^6n)$ contains such an integer.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:liminf}]
+Take $x_j=u_j/q_j$ from Lemma~\ref{lem:sieve}. By Kenyon~\cite{kenyon}, a $u_j\times q_j$ rectangle can be tiled by $O(\log n)$ squares. We replace the edge $\{j,t\}$ by the network of this tiling. We get a planar network with unit conductances, at most $2n^2+O(n\log n)$ edges, both poles on one face, and effective conductance $B'/A'$. By~\cite[4.31]{bsst} (see also~\cite[\S3]{kenyon}) it gives a
+tiling of a rectangle similar to $B'\times A'$ by $k\le2n^2+O(n\log n)$ squares. After scaling, this is a prime tiling of a rectangle $cB'\times cA'$, and $c$ is an integer because $\gcd(A',B')=1$. So $N=c(A'+B')$ has $f(N)\le2k+2\le(4+o(1))n^2$.
+
+The number $B'$ is a sum over the spanning trees of $\Sigma\cup\{t\}$ of products of positive integers. Adding the edge $\{1,t\}$ to a spanning tree of $\Sigma$, we get $B'\ge\tau(\Sigma)$. The graph $\Sigma$ contains the $n\times n$ grid as a spanning subgraph, whose number of spanning trees is $e^{(4\mathbf G/\pi+o(1))n^2}$ (see~\cite{lyons}). So
+$\log N\ge(4\mathbf G/\pi+o(1))n^2$, and $f(N)/\log_2N\le\pi\log2/\mathbf G+o(1)$.
+\end{proof}
+
+\begin{remark}
+One explicit tiling gives almost the same constant. For $n=20$, $V=600$, poles $0$ and $10$ and no other vertex, the integers $A$ and $B$ are coprime. We get a tiling of a square whose side $N$ has $296$ digits by $2360$ squares. One of them has side $A$, prime to $N=A+B$, so Proposition~\ref{prop:comp} gives $f(N^j)\le2359j+1$ for all~$j$, where $2359/\log_2N=2.39985\ldots$ Among
+the $40\,000$ tilings of the catalogue of Pegg and Guy~\cite{pegg}, the best one for this purpose has side $26697$ and $38$ squares, and $37/\log_226697=2.51625\ldots$
+\end{remark}
+
+\begin{remark}
+The rectangles $B'\times A'$ have coprime sides, and their longer side is at least $e^{(2\mathbf G/\pi-o(1))k}$. So the best constant $C$ in Kenyon's lower bound $C\log_2q$ is at most $\pi\log2/(2\mathbf G)=1.1886\ldots$
+\end{remark}
+
+\begin{remark}\label{rem:kenyon}
+Put $\beta_0=e^{2\mathbf G/\pi}$. It is conjectured that a planar graph with $m$ edges has at most $\beta_0^m$ spanning trees. The conjecture is attributed to Kenyon in~\cite[Conjecture~2.3]{ckp}; Fomin~\cite{fomin} states it for planar multigraphs. The case of simple graphs is enough: by induction on~$m$, a loop can be deleted, and two parallel edges give
+$\tau(G)\le3\beta_0^{m-2}<\beta_0^m$, since $\beta_0^2=3.2099\ldots>3$. If the conjecture holds, then Proposition~\ref{prop:net} and Theorem~\ref{thm:liminf} give $\liminf f(N)/\log_2N=\pi\log2/\mathbf G$.
+\end{remark}
+
+\section{Limits of the methods, and remarks}\label{sec:limits}
+
+\begin{proposition}\label{prop:limit}
+Let a certificate as in Section~\ref{sec:long} or~\ref{sec:dens} use tiles with at most $k_0$ squares, and let $A(k)$ be the largest side of a square that has a prime tiling by at most $k$ squares. Then $2c\ge\min_{3\le k\le k_0}k/\log_2A(k+1)$, where $k$ runs over the numbers of squares of the tiles used.
+\end{proposition}
+\begin{proof}
+A tile has $a>1$, so $k\ge3$ by the last step below. In a tile the gap of the hole is $i=aj$ (Remark~\ref{rem:gap}), so a move changes the gap $j$ into $aj/e$. On a cycle of classes, $\prod a=\prod e$; hence $\sum k\le c\sum\log_2(ae)=2c\sum\log_2a$, and some tile of the cycle has $k/\log_2a\le2c$. For Section~\ref{sec:dens}, replace the cycle by a stationary distribution of the chain.
+Divide a tile by $n$ and let $n\to\infty$: the hole becomes a unit square and the rectangle a square of side~$a$. After scaling to integers without common factor this is a prime tiling by at most $k+1$ squares, of side at least $a$. So $a\le A(k+1)$.
+\end{proof}
+
+With the known values of $A$ (\cite{wynn}; A089047 in~\cite{oeis}), tiles with at most $17$ squares cannot give a constant below $2.61$.
+
+\begin{remark}\label{rem:gap}
+In a tile, with $i$ and $j$ fixed and coordinates affine in $n$, valid for all large $n$, we have $i=aj$. Indeed, for large $n$ the combinatorial structure is constant. If two dissections of $W\times H$ and $W'\times H'$ have the same structure and pieces $w_r\times h_r$ and $w'_r\times h'_r$, then $\sum_rw_rh'_r=WH'$, a form of Tellegen's theorem under the electrical
+correspondence of~\cite{bsst}. Exchange the two dissections and subtract: the squares cancel, and for two values $n,n'$ we get $(n-n')i=(N-N')j$.
+\end{remark}
+
+\begin{remark}
+In the $40\,000$ best tilings that we examined, $m=1$ in Proposition~\ref{prop:net}. The slope of the records A089047 is about $2.44$. We do not know whether $f(N)/\log_2N$ has a limit.
+\end{remark}
+
+\paragraph{Use of AI.} The proofs, the tiles, the verification programs, the Lean formalization and the text were produced with substantial assistance from an AI system (Claude, Anthropic). The author takes full responsibility for the correctness of the results.
+
+\begin{thebibliography}{99}
+\bibitem{alfaro} C. A. Alfaro, J. C.-H. Lin, Critical ideals, minimum rank and zero forcing number, arXiv:1710.03386.
+\bibitem{bsst} R. L. Brooks, C. A. B. Smith, A. H. Stone, W. T. Tutte, The dissection of rectangles into squares, \emph{Duke Math. J.} 7 (1940), 312--340.
+\bibitem{ckp} A. Champanerkar, I. Kofman, J. S. Purcell, Geometrically and diagrammatically maximal knots, arXiv:1411.7915.
+\bibitem{conway} J. H. Conway, Mrs Perkins's quilt, \emph{Proc. Cambridge Philos. Soc.} 60 (1964), 363--368.
+\bibitem{duijvestijn} A. J. W. Duijvestijn, \emph{Electronic computation of squared rectangles}, thesis, Eindhoven, 1962, \url{https://ir.cwi.nl/pub/32104}.
+\bibitem{fomin} D. Fomin, Elementary proof for the bounds of the complexity of a planar multigraph and the size of a prime rectangular squaring, arXiv:2103.10523, 2021.
+\bibitem{kenyon} R. Kenyon, Tiling a rectangle with the fewest squares, \emph{J. Combin. Theory Ser. A} 76 (1996), 272--291, arXiv:math/9411215.
+\bibitem{khan} S. A. Khan, Farey sequences and resistor networks, \emph{Proc. Indian Acad. Sci. (Math. Sci.)} 122 (2012), arXiv:1004.3346.
+\bibitem{lyons} R. Lyons, Asymptotic enumeration of spanning trees, \emph{Combin. Probab. Comput.} 14 (2005), 491--522.
+\bibitem{majtrees} F. Majchrzak, An upper bound on the number of spanning trees per edge in planar graphs, preprint, Zenodo, 15 December 2026, doi:10.5281/zenodo.25242968.
+\bibitem{majtwo} F. Majchrzak, Two-port substitution and the growth of the smallest current in planar networks, preprint, version 1.1, Zenodo, 12 December 2026, doi:10.5281/zenodo.24497699.
+\bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}.
+\bibitem{pegg} E. Pegg Jr., R. K. Guy, \emph{Mrs.\ Perkins's Quilts}, Wolfram Demonstrations Project, 2010, later extended to $N\le40\,000$.
+\bibitem{stoimenow} A. Stoimenow, Maximal determinant knots, \emph{Tokyo J. Math.} 30 (2007), 73--97.
+\bibitem{szabadosthesis} M. Szabados, \emph{Dissections of triangles and distances of groups}, Master's thesis, Charles University, Prague, 2013, \url{https://dspace.cuni.cz/handle/20.500.11956/55324}.
+\bibitem{szabados} M. Szabados, Distances of group tables and Latin squares via equilateral triangle dissections, \emph{J. Combin. Theory Ser. A} 123 (2014), 1--7.
+\bibitem{trustrum} G. B. Trustrum, Mrs Perkins's quilt, \emph{Proc. Cambridge Philos. Soc.} 61 (1965), 7--11.
+\bibitem{vaughan} R. C. Vaughan, On the order of magnitude of Jacobsthal's function, \emph{Proc. Edinburgh Math. Soc.} 20 (1976--77), 329--331.
+\bibitem{wynn} E. Wynn, Exhaustive generation of `Mrs Perkins's quilt' square dissections for low orders, \emph{Discrete Math.} 334 (2014), 38--47, arXiv:1308.5420.
+\end{thebibliography}
+\end{document}

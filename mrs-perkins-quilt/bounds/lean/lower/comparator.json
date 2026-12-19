@@ -1,0 +1,14 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "Perkins.sq_lt_two_pow_length",
+  "Perkins.f_attained",
+  "Perkins.two_logb_lt_f"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
