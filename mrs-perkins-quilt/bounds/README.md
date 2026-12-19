@@ -44,7 +44,7 @@ lake exe cache get
 env LEAN_NUM_THREADS=4 lake build   # about 20 minutes, 8 GB of memory
 ```
 
-Axioms used: `propext`, `Classical.choice`, `Quot.sound`. `lean/upper` was also replayed module by module with `leanchecker`, and an AI auditor compared its
+Axioms used: `propext`, `Classical.choice`, `Quot.sound`. `lean/upper` was also replayed module by module with `leanchecker` and accepted by `lake comparator`, and an AI auditor compared its
 statements with the article (`lean/upper/FIDELITY.md`). The comments and the README files of the two Lean projects are in French.
 
 ## Licence

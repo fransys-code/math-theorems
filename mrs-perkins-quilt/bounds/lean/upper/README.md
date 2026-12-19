@@ -47,3 +47,4 @@ et de `Solution.lean` sont à adapter à la main.
 
 Rejeu par `leanchecker` sur copie neuve : 126 modules sur 126 acceptés (19/12/2026).
 Audit de fidélité des énoncés : `FIDELITY.md`.
+`lake comparator` sur copie neuve : « Your solution is okay! » (19/12/2026).
